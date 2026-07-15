@@ -1,0 +1,36 @@
+node_modules
+package-lock.json
+.DS_Store
+.history
+dist*/
+*.local
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.iml
+
+*.tgz
+
+# api-extractor 生成目录
+temp
+etc
+
+# sonar-scanner
+.scannerwork/report-task.txt
+
+# vitest
+.vitest/
+.vitest-attachments
+__screenshots__

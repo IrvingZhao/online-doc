@@ -1,0 +1,67 @@
+{
+  "name": "electron-plugin",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "preinstall": "npx only-allow pnpm",
+    "version": "conventional-changelog -p angular -i CHANGELOG.md -s && git add CHANGELOG.md",
+    "prepare": "husky",
+    "message-lint": "commitlint --edit",
+    "commit-lint": "lint-staged",
+    "build": "pnpm --filter=@electron-plugin/* run build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "private": true,
+  "dependencies": {
+    "@vitejs/plugin-vue": "^6.0.6",
+    "@vitejs/plugin-vue-jsx": "^5.1.5",
+    "rolldown": "^1.0.0",
+    "rolldown-plugin-dts": "^0.25.0",
+    "vite": "^8.0.8",
+    "vite-plugin-dts": "^4.5.4",
+    "vite-plugin-static-copy": "^4.0.1"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^20.5.0",
+    "@commitlint/config-conventional": "^20.5.0",
+    "@eslint/eslintrc": "^3.3.5",
+    "@eslint/js": "^9.39.4",
+    "@types/node": "^25.6.0",
+    "@typescript-eslint/eslint-plugin": "^8.58.2",
+    "@typescript-eslint/parser": "^8.58.2",
+    "@vitest/browser-playwright": "^4.1.9",
+    "commitlint": "^20.5.0",
+    "conventional-changelog": "^7.2.0",
+    "cz-customizable": "^7.5.4",
+    "eslint": "^9.39.4",
+    "eslint-config-airbnb-extended": "^3.1.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-prettier": "^5.5.5",
+    "eslint-plugin-vue": "^10.8.0",
+    "globals": "^17.5.0",
+    "husky": "^9.1.7",
+    "json-beautify": "^1.1.1",
+    "lint-staged": "^16.4.0",
+    "minimist": "^1.2.8",
+    "playwright": "^1.61.1",
+    "prettier": "^3.8.3",
+    "rimraf": "^6.1.3",
+    "semver": "^7.7.4",
+    "tslib": "^2.8.1",
+    "typescript": "^6.0.2",
+    "vitest": "^4.1.9"
+  },
+  "config": {
+    "commitizen": {
+      "path": "./node_modules/cz-customizable"
+    }
+  },
+  "lint-staged": {
+    "*.{vue,ts,tsx,jsx,js,mts}": "eslint --fix"
+  }
+}
