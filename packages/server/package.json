@@ -1,0 +1,20 @@
+{
+  "name": "@online-doc/server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@hocuspocus/extension-redis": "^4.4.0",
+    "@hocuspocus/extension-throttle": "^4.4.0",
+    "@hocuspocus/server": "^4.4.0",
+    "@prisma/client": "^7.8.0",
+    "fastify": "^5.10.0",
+    "yjs": "^13.6.31"
+  },
+  "devDependencies": {
+    "prisma": "^7.8.0"
+  }
+}

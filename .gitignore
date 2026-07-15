@@ -34,3 +34,6 @@ etc
 .vitest/
 .vitest-attachments
 __screenshots__
+
+# prisma
+/src/generated/prisma
