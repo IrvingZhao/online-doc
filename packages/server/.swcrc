@@ -1,0 +1,31 @@
+{
+  "jsc": {
+    "parser": {
+      "syntax": "typescript",
+      "tsx": false,
+      "decorators": true,
+      "dynamicImport": true
+    },
+    "transform": {
+      "decoratorMetadata": true,
+      "legacyDecorator": true
+    },
+    "target": "es2022",
+    "baseUrl": ".",
+    "externalHelpers": false,
+    "keepClassNames": true
+  },
+  "module": {
+    "type": "es6",
+    "strict": true,
+    "strictMode": true,
+    "noInterop": true,
+    "lazy": false,
+    "resolveFully": true,
+    "ignoreDynamic": false
+  },
+  "sourceMaps": true,
+  "minify": false,
+  "isModule": true,
+  "swcrc": false
+}

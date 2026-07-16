@@ -1,13 +1,42 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
+// prisma/schema.prisma
 generator client {
   provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  output = "../temp/prisma"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
+}
+
+model YDocSnapshot {
+  id          BigInt   @id @default(autoincrement())
+  docName     String   @map("doc_name")
+  state       Bytes
+  status      SnapStatus @default(active)
+  sourceIds   String   @default("[]") @map("source_ids") // ✅ 统一 JSON 字符串
+  checksum    String   @default("")          // ✅ 无长度限制
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  // @@unique([docName, status])
+  @@map("y_snapshots")
+  @@index(fields: [docName,createdAt],map: "i_y_snapshots_doc_name_create_at")
+}
+
+model YDocUpdate {
+  id         BigInt   @id @default(autoincrement())
+  docName    String   @map("doc_name")
+  clientId   String   @map("client_id")
+  clockFrom  Int      @map("clock_from")
+  clockTo    Int      @map("clock_to")
+  update     Bytes
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index(fields: [docName, createdAt],map: "i_y_updates_doc_name_create_at")
+  @@map("y_updates")
+}
+
+enum SnapStatus {
+  active
+  pending
 }

@@ -24,7 +24,6 @@ pnpm-debug.log*
 *.tgz
 
 # api-extractor 生成目录
-temp
 etc
 
 # sonar-scanner
@@ -35,5 +34,5 @@ etc
 .vitest-attachments
 __screenshots__
 
-# prisma
-/src/generated/prisma
+# 临时目录
+temp

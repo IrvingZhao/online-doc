@@ -1,0 +1,30 @@
+{
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "src",
+  "compilerOptions": {
+    "builder": "swc",
+    "typeCheck": true,
+    "deleteOutDir": true,
+    "assets": [
+      {
+        "include": "../public/**/*",
+        "outDir": "dist/public"
+      }
+    ],
+    "plugins": []
+  },
+  "projects": {
+    "api": {
+      "type": "application",
+      "root": "src",
+      "entryFile": "api",
+      "sourceRoot": "src"
+    },
+    "dispatch": {
+      "type": "application",
+      "root": "src",
+      "entryFile": "dispatch",
+      "sourceRoot": "src"
+    }
+  }
+}
