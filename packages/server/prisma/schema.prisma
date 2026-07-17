@@ -1,7 +1,7 @@
 // prisma/schema.prisma
 generator client {
   provider = "prisma-client"
-  output = "../temp/prisma"
+  output = "../src/prisma"
 }
 
 datasource db {
@@ -9,11 +9,12 @@ datasource db {
 }
 
 model YDocSnapshot {
-  id          BigInt   @id @default(autoincrement())
+  id          Int   @id @default(autoincrement())
   docName     String   @map("doc_name")
   state       Bytes
   status      SnapStatus @default(active)
-  sourceIds   String   @default("[]") @map("source_ids") // ✅ 统一 JSON 字符串
+  updateStart BigInt   // 当前 snap-shot 合并的 update 的开始位置
+  updateEnd   BigInt    // 当前 snap-shot 合并的 update 的结束位置，左右都包含
   checksum    String   @default("")          // ✅ 无长度限制
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
@@ -24,7 +25,7 @@ model YDocSnapshot {
 }
 
 model YDocUpdate {
-  id         BigInt   @id @default(autoincrement())
+  id         Int   @id @default(autoincrement())
   docName    String   @map("doc_name")
   clientId   String   @map("client_id")
   clockFrom  Int      @map("clock_from")
