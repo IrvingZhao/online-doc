@@ -1,22 +1,17 @@
-import { Injectable, Inject } from '@nestjs/common'
+import { Injectable, Inject, Logger } from '@nestjs/common'
 import { beforeUnloadDocumentPayload, Extension, onChangePayload, onLoadDocumentPayload, onStoreDocumentPayload } from '@hocuspocus/server'
 import { PrismaClient } from 'prisma/client'
-import { createHash } from 'crypto'
 import { applyUpdate } from 'yjs'
-import { type TaskService, TaskServiceProvider } from '../ydoc/module'
-
-function calcChecksum(data: Uint8Array): string {
-  return createHash('sha256').update(data).digest('base64')
-}
+import { type TaskService, TaskServiceProvider } from '../ydoc'
 
 @Injectable()
 export class HocuspocusDbExtension implements Extension {
   constructor(
     private readonly prisma: PrismaClient,
     @Inject(TaskServiceProvider) private taskService: TaskService,
-  ) {
-    console.info('hocupocus ====== ', taskService)
-  }
+  ) {}
+
+  private logger: Logger = new Logger(HocuspocusDbExtension.name)
 
   private updateCount: Map<string, number> = new Map<string, number>()
 
@@ -49,8 +44,6 @@ export class HocuspocusDbExtension implements Extension {
   }
 
   async onLoadDocument(data: onLoadDocumentPayload<any>): Promise<any> {
-    // 获取 snap-shot 里 最新的一个snap-shot
-    // 根据 snap-shot 的 end 查询 update
     const { documentName, document } = data
     const [lastSnapShot] = await this.prisma.yDocSnapshot.findMany({
       where: { docName: documentName },
@@ -59,7 +52,7 @@ export class HocuspocusDbExtension implements Extension {
     })
 
     const updates = await this.prisma.yDocUpdate.findMany({
-      where: { docName: documentName, id: { gt: lastSnapShot?.updateEnd ?? 0 } },
+      where: { docName: documentName, id: { gt: lastSnapShot?.lastUpdate ?? 0 } },
       orderBy: { id: 'asc' },
     })
 

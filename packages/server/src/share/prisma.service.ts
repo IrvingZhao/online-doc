@@ -3,7 +3,7 @@ import { PrismaClient } from 'prisma/client'
 import { Logger, Provider } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { bufferTime, filter } from 'rxjs/operators'
-import { DbAdapterFactoryProvider, type DbAdapterFactory } from './adapter/module'
+import { DbAdapterFactoryProvider, type DbAdapterFactory } from './adapter'
 
 export class PrismaClientManager {
   constructor(

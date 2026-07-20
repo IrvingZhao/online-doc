@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common'
-import { Doc, applyUpdate, encodeStateAsUpdate, applyUpdateV2 } from 'yjs'
+import { Doc, applyUpdate, encodeStateAsUpdate } from 'yjs'
 import { PrismaClient } from 'prisma/client'
 import { TaskService } from './types'
 
@@ -16,10 +16,6 @@ export class YDocLocalTaskService implements TaskService {
   private readonly dispatchTask
 
   addTask(docName: string): void {
-    // 根据 docName 查询 最新的 snap-shot，然后 获取 last
-    // 根据 last update  和 docName 查询 updates
-    // 更新
-    // 插入 snap-shot
     this.docNameList.push(docName)
     setTimeout(this.dispatchTask, 0)
   }
@@ -40,7 +36,7 @@ export class YDocLocalTaskService implements TaskService {
         take: 1,
       })
       const updates = await this.prisma.yDocUpdate.findMany({
-        where: { docName, id: { gt: lastSnapShot?.updateEnd ?? 0 } },
+        where: { docName, id: { gt: lastSnapShot?.lastUpdate ?? 0 } },
         orderBy: { id: 'asc' },
       })
 
@@ -59,17 +55,14 @@ export class YDocLocalTaskService implements TaskService {
 
       const snapshot = encodeStateAsUpdate(yDoc)
 
-      const updateStart = updates[0].id
-      const updateEnd = updates[updates.length - 1].id
+      const lastUpdate = updates[updates.length - 1].id
 
+      // 创建 调整为 更新
       await this.prisma.yDocSnapshot.create({
         data: {
           docName,
           state: Buffer.from(snapshot),
-          status: 'active',
-          updateStart,
-          updateEnd,
-          checksum: '',
+          lastUpdate,
           createdAt: new Date(),
           updatedAt: new Date(),
         },

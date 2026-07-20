@@ -12,14 +12,10 @@ model YDocSnapshot {
   id          Int   @id @default(autoincrement())
   docName     String   @map("doc_name")
   state       Bytes
-  status      SnapStatus @default(active)
-  updateStart BigInt   // 当前 snap-shot 合并的 update 的开始位置
-  updateEnd   BigInt    // 当前 snap-shot 合并的 update 的结束位置，左右都包含
-  checksum    String   @default("")          // ✅ 无长度限制
+  lastUpdate  Int    // 当前 snap-shot 合并的 update 的结束位置，左右都包含
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
 
-  // @@unique([docName, status])
   @@map("y_snapshots")
   @@index(fields: [docName,createdAt],map: "i_y_snapshots_doc_name_create_at")
 }

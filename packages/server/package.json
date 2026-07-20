@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "dev": "nest start",
-    "generate:prisma": "prisma generate"
+    "build": "nest build",
+    "prisma:generate": "prisma generate",
+    "prisma:push": "prisma db push"
   },
   "dependencies": {
     "@hocuspocus/extension-redis": "^4.4.0",

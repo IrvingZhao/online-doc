@@ -1,4 +1,4 @@
-import { Injectable, OnModuleInit } from '@nestjs/common'
+import { Injectable, OnModuleInit, Logger } from '@nestjs/common'
 import { Hocuspocus, Connection } from '@hocuspocus/server'
 import { Throttle } from '@hocuspocus/extension-throttle'
 import { IncomingMessage } from 'http'
@@ -10,9 +10,18 @@ import { HocuspocusDbExtension } from './DbExtension'
 export class HocuspocusService implements OnModuleInit {
   constructor(private readonly dbExtension: HocuspocusDbExtension) {}
 
+  private readonly logger: Logger = new Logger(HocuspocusService.name)
+
   private server!: Hocuspocus
 
   private adapter!: NodeAdapter
+
+  getStatus() {
+    return {
+      connects: this.server.getConnectionsCount(),
+      documents: this.server.getDocumentsCount(),
+    }
+  }
 
   onModuleInit(): any {
     const hocuspocus = new Hocuspocus({
@@ -28,12 +37,12 @@ export class HocuspocusService implements OnModuleInit {
       extensions: [new Throttle({ throttle: 25 }), this.dbExtension],
     })
     this.server = hocuspocus
+    const self = this
 
     this.adapter = nodeAdapter({
       hooks: {
         open(item) {
           const connection = hocuspocus.handleConnection(item.websocket as unknown as WebSocket, item.request)
-          // connection.handleMessage
           connection.handleClose()
           item.context.connection = connection
         },
@@ -44,8 +53,7 @@ export class HocuspocusService implements OnModuleInit {
           ;(peer.context.connection as any).handleClose({ code: event.code, reason: event.reason })
         },
         error(peer, message) {
-          console.error('WebSocket error for peer:', peer.id)
-          console.error(message)
+          self.logger.error('WebSocket error for peer:', peer.id, message)
         },
       },
     })

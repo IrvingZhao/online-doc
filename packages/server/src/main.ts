@@ -1,16 +1,13 @@
 import { NestFactory } from '@nestjs/core'
 import { NestExpressApplication } from '@nestjs/platform-express'
 import { Logger, Module } from '@nestjs/common'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { WebSocketLike } from '@hocuspocus/server'
-import { Blob } from 'node:buffer'
-import { YjsModule } from './ydoc/module'
-import { HocuspocusModule, HocuspocusService } from './hocuspocus/module'
-import { SharedModule } from './share/module'
+import { YjsModule } from './ydoc'
+import { HocuspocusModule, HocuspocusService } from './hocuspocus'
+import { SharedModule } from './share'
+import { HealthModule } from './health'
 
 @Module({
-  imports: [SharedModule, YjsModule, HocuspocusModule],
+  imports: [SharedModule, YjsModule, HocuspocusModule, HealthModule],
 })
 class AppModule {}
 
