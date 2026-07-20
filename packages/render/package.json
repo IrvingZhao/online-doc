@@ -9,5 +9,8 @@
   "repository": {
     "type": "git",
     "url": "git@codeup.aliyun.com:610b83461529b64c1972795d/beem/online-doc.git"
+  },
+  "devDependencies": {
+    "@textbus/core": "^5.5.2"
   }
 }

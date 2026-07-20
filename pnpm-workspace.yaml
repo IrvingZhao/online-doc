@@ -1,6 +1,7 @@
 packages:
   - packages/server
   - packages/render
+  - packages/components
 allowBuilds:
   '@prisma/engines': true
   '@scarf/scarf': true

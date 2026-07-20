@@ -118,6 +118,18 @@ importers:
         specifier: ^4.1.9
         version: 4.1.10(@types/node@25.9.5)(@vitest/browser-playwright@4.1.10)(vite@8.1.4(@types/node@25.9.5)(esbuild@0.28.1)(jiti@2.6.1)(terser@5.49.0)(tsx@4.23.1)(yaml@2.9.0))
 
+  packages/components:
+    devDependencies:
+      '@textbus/core':
+        specifier: ^5.5.2
+        version: 5.5.2
+
+  packages/render:
+    devDependencies:
+      '@textbus/core':
+        specifier: ^5.5.2
+        version: 5.5.2
+
   packages/server:
     dependencies:
       '@hocuspocus/extension-redis':
@@ -1780,6 +1792,12 @@ packages:
   '@swc/types@0.1.27':
     resolution: {integrity: sha512-K6h3iUlqeM946U4sXFYeahefR1YBbXJvko+hv8WS8/0BNJ4OHiHRywMnQUJCqkR7Y9+hqQ1TvEpiKqUhz7NEFg==}
 
+  '@tanbo/stream@1.2.7':
+    resolution: {integrity: sha512-ATKVjpQFmr7x+iCKGOGWFzrtB5ZsNef6UKATWZs1R1eE16pyrBwl2AZrnALi+eQQTxOo5Ol6Rmck2BBBgBAnmA==}
+
+  '@textbus/core@5.5.2':
+    resolution: {integrity: sha512-M1ge5YQQuQLBvbsC4qwl39OZvl0TF1QaP7TNGMWM1gdnG2/4l7ytVTsOLVSNb43BUgZlDyPG6LcLik0OeP3+nQ==}
+
   '@tokenizer/inflate@0.4.1':
     resolution: {integrity: sha512-2mAv+8pkG6GIZiF1kNg1jAjh27IDxEPKwdGul3snfztFerfPGI1LjDezZp3i7BElXompqEtPmoPx6c2wgtWsOA==}
     engines: {node: '>=18'}
@@ -2010,6 +2028,9 @@ packages:
     resolution: {integrity: sha512-nAB74NfSNKknqQ1RrYj6uz8FcXEomu/MATJZxh/x+BArzN2U3JbOYC0APYzUIGhVY3m5hRxA8VPNdPBoG8txlA==}
     cpu: [x64]
     os: [win32]
+
+  '@viewfly/core@3.0.6':
+    resolution: {integrity: sha512-eqJcSSM0mQ1Y88NTuYNRbyFSPipQCXPXKOFGOWyLpVE2q70UefxJeyli5tUuRxpv2qDCf+91Yoa5Ocfu9fHK4g==}
 
   '@vitejs/plugin-vue-jsx@5.1.6':
     resolution: {integrity: sha512-YXvi4as2clxt6DFw5+a0tTA97ntiQXm/raR8ofNj3aNwwdlVGTiG2gp7EvfZW17P50acL/9bP0ccF4XnqNmlgA==}
@@ -3678,6 +3699,7 @@ packages:
   git-raw-commits@5.0.1:
     resolution: {integrity: sha512-Y+csSm2GD/PCSh6Isd/WiMjNAydu0VBiG9J7EdQsNA5P9uXvLayqjmTsNlK5Gs9IhblFZqOU0yid5Il5JPoLiQ==}
     engines: {node: '>=18'}
+    deprecated: Deprecated and no longer maintained. Use @conventional-changelog/git-client instead.
     hasBin: true
 
   github-from-package@0.0.0:
@@ -7609,6 +7631,13 @@ snapshots:
     dependencies:
       '@swc/counter': 0.1.3
 
+  '@tanbo/stream@1.2.7': {}
+
+  '@textbus/core@5.5.2':
+    dependencies:
+      '@tanbo/stream': 1.2.7
+      '@viewfly/core': 3.0.6
+
   '@tokenizer/inflate@0.4.1':
     dependencies:
       debug: 4.4.3
@@ -7824,6 +7853,10 @@ snapshots:
 
   '@unrs/resolver-binding-win32-x64-msvc@1.12.2':
     optional: true
+
+  '@viewfly/core@3.0.6':
+    dependencies:
+      reflect-metadata: 0.2.2
 
   '@vitejs/plugin-vue-jsx@5.1.6(vite@8.1.4(@types/node@25.9.5)(esbuild@0.28.1)(jiti@2.6.1)(terser@5.49.0)(tsx@4.23.1)(yaml@2.9.0))(vue@3.5.39(typescript@6.0.3))':
     dependencies:
