@@ -91,6 +91,13 @@ export default [
       'no-shadow': 'off',
       '@typescript-eslint/no-shadow': 'error',
       'comma-dangle': ['error', 'always-multiline'],
+      'class-methods-use-this': 'off',
+      '@typescript-eslint/class-methods-use-this': [
+        'error',
+        {
+          ignoreOverrideMethods: true,
+        },
+      ],
     },
   },
 ]
