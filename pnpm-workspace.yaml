@@ -1,6 +1,5 @@
 packages:
   - packages/server
-  - packages/core
 allowBuilds:
   '@prisma/engines': true
   '@scarf/scarf': true
@@ -9,3 +8,5 @@ allowBuilds:
   esbuild: true
   prisma: true
   unrs-resolver: true
+overrides:
+  '@electron-plugin/plugins': link:../electron-plugin/packages/plugins/dist

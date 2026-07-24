@@ -17,6 +17,7 @@
   "type": "commonjs",
   "private": true,
   "dependencies": {
+    "@electron-plugin/plugins": "link:../electron-plugin/packages/plugins/dist",
     "@vitejs/plugin-vue": "^6.0.6",
     "@vitejs/plugin-vue-jsx": "^5.1.5",
     "rolldown": "^1.0.0",
