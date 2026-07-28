@@ -1,3 +1,5 @@
+x-version: &TIPTAP "3.29.1"
+
 packages:
   - packages/server
   - packages/editor
@@ -11,3 +13,87 @@ allowBuilds:
   unrs-resolver: true
 overrides:
   '@electron-plugin/plugins': link:../electron-plugin/packages/plugins/dist
+catalog:
+  "@tiptap/core": "3.29.1"
+  "@tiptap/ai-toolkit": "3.29.1"
+  "@tiptap/extension-audio": "3.29.1"
+  "@tiptap/extension-blockquote": "3.29.1"
+  "@tiptap/extension-bold": "3.29.1"
+  "@tiptap/extension-bubble-menu": "3.29.1"
+  "@tiptap/extension-bullet-list": "3.29.1"
+  "@tiptap/extension-code": "3.29.1"
+  "@tiptap/extension-code-block": "3.29.1"
+  "@tiptap/extension-code-block-lowlight": "3.29.1"
+  "@tiptap/extension-collaboration": "3.29.1"
+  "@tiptap/extension-collaboration-caret": "3.29.1"
+  "@tiptap/extension-color": "3.29.1"
+  "@tiptap/extension-details": "3.29.1"
+  "@tiptap/extension-document": "3.29.1"
+  "@tiptap/extension-drag-handle": "3.29.1"
+  "@tiptap/extension-drag-handle-react": "3.29.1"
+  "@tiptap/extension-drag-handle-vue-2": "3.29.1"
+  "@tiptap/extension-drag-handle-vue-3": "3.29.1"
+  "@tiptap/extension-emoji": "3.29.1"
+  "@tiptap/extension-file-handler": "3.29.1"
+  "@tiptap/extension-find-and-replace": "3.29.1"
+  "@tiptap/extension-floating-menu": "3.29.1"
+  "@tiptap/extension-font-family": "3.29.1"
+  "@tiptap/extension-hard-break": "3.29.1"
+  "@tiptap/extension-heading": "3.29.1"
+  "@tiptap/extension-highlight": "3.29.1"
+  "@tiptap/extension-horizontal-rule": "3.29.1"
+  "@tiptap/extension-image": "3.29.1"
+  "@tiptap/extension-invisible-characters": "3.29.1"
+  "@tiptap/extension-italic": "3.29.1"
+  "@tiptap/extension-link": "3.29.1"
+  "@tiptap/extension-list": "3.29.1"
+  "@tiptap/extension-mathematics": "3.29.1"
+  "@tiptap/extension-mention": "3.29.1"
+  "@tiptap/extension-node-range": "3.29.1"
+  "@tiptap/extension-ordered-list": "3.29.1"
+  "@tiptap/extension-paragraph": "3.29.1"
+  "@tiptap/extension-ruby-text": "3.29.1"
+  "@tiptap/extension-strike": "3.29.1"
+  "@tiptap/extension-subscript": "3.29.1"
+  "@tiptap/extension-superscript": "3.29.1"
+  "@tiptap/extension-table": "3.29.1"
+  "@tiptap/extension-table-of-contents": "3.29.1"
+  "@tiptap/extension-text": "3.29.1"
+  "@tiptap/extension-text-align": "3.29.1"
+  "@tiptap/extension-text-style": "3.29.1"
+  "@tiptap/extension-twitch": "3.29.1"
+  "@tiptap/extension-typography": "3.29.1"
+  "@tiptap/extension-underline": "3.29.1"
+  "@tiptap/extension-unique-id": "3.29.1"
+  "@tiptap/extension-youtube": "3.29.1"
+  "@tiptap/extensions": "3.29.1"
+  "@tiptap/html": "3.29.1"
+  "@tiptap/markdown": "3.29.1"
+  "@tiptap/pm": "3.29.1"
+  "@tiptap/react": "3.29.1"
+  "@tiptap/starter-kit": "3.29.1"
+  "@tiptap/static-renderer": "3.29.1"
+  "@tiptap/suggestion": "3.29.1"
+  "@tiptap/vue-2": "3.29.1"
+  "@tiptap/vue-3": "3.29.1"
+minimumReleaseAgeExclude:
+  - '@tiptap/core@3.29.1'
+  - '@tiptap/pm@3.29.1'
+  - '@tiptap/extension-blockquote@3.29.1'
+  - '@tiptap/extension-bold@3.29.1'
+  - '@tiptap/extension-bullet-list@3.29.1'
+  - '@tiptap/extension-code-block@3.29.1'
+  - '@tiptap/extension-code@3.29.1'
+  - '@tiptap/extension-document@3.29.1'
+  - '@tiptap/extension-hard-break@3.29.1'
+  - '@tiptap/extension-heading@3.29.1'
+  - '@tiptap/extension-horizontal-rule@3.29.1'
+  - '@tiptap/extension-italic@3.29.1'
+  - '@tiptap/extension-link@3.29.1'
+  - '@tiptap/extension-list@3.29.1'
+  - '@tiptap/extension-ordered-list@3.29.1'
+  - '@tiptap/extension-paragraph@3.29.1'
+  - '@tiptap/extension-strike@3.29.1'
+  - '@tiptap/extension-text@3.29.1'
+  - '@tiptap/extension-underline@3.29.1'
+  - '@tiptap/extensions@3.29.1'
