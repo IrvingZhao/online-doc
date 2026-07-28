@@ -1,0 +1,14 @@
+{
+  "name": "@online-doc/component",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@codeup.aliyun.com:610b83461529b64c1972795d/beem/online-doc.git"
+  },
+  "private": true
+}

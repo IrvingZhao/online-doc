@@ -1,5 +1,6 @@
 packages:
   - packages/server
+  - packages/editor
 allowBuilds:
   '@prisma/engines': true
   '@scarf/scarf': true
