@@ -7,11 +7,31 @@
 // 1. mention 组件 打开的面板 需要根据 在不同的位置 有 不同的扩展（通知 和 添加任务）
 // 2. comment mark
 
-import { Editor } from '@tiptap/core'
-import { StarterKit } from './extensions/startkit'
+import { Editor, wrappingInputRule } from '@tiptap/core'
+import { initKit } from './extensions'
 
 const editor = new Editor({
-  extensions: [StarterKit],
+  extensions: [
+    initKit.configure({
+      blockquote: {
+        extend: {
+          addInputRules() {
+            let result = this.parent?.()
+            if (!result) {
+              result = []
+            }
+            result.push(
+              wrappingInputRule({
+                find: /^\s*》\s$/,
+                type: this.type,
+              }),
+            )
+            return result
+          },
+        },
+      },
+    }),
+  ],
 })
 
 editor.mount(document.getElementById('app')!)
