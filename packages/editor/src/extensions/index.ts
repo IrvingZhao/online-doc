@@ -1,8 +1,8 @@
-import { Extension, Extensions, Mark, Node } from '@tiptap/core'
+import { Extension, ExtensionConfig, Extensions, Mark, MarkConfig, Node, NodeConfig } from '@tiptap/core'
 import { BaseOption, buildBaseExtensionMap } from './Base'
 import { BlockOptions, buildBlockExtensionsMap } from './Block'
 import { InlineOptions, buildInlineExtensionMap } from './Inline'
-import { ExtensionOptions } from './types'
+import { ExtensionOptions, ExtensionOptionItem, ExtensionsMap } from './types'
 
 export interface InitOption extends ExtensionOptions<BaseOption & BlockOptions & InlineOptions> {}
 
@@ -14,7 +14,7 @@ export const initKit = Extension.create<InitOption>({
     const extensionMap = [buildBaseExtensionMap(), buildBlockExtensionsMap(), buildInlineExtensionMap()]
     return extensionMap
       .map((item) => {
-        return Object.entries(item) as [keyof InitOption, Mark | Node | Extension][]
+        return Object.entries(item) as [keyof InitOption, ExtensionsMap[keyof InitOption]][]
       })
       .flat()
       .map(([key, extension]) => {
@@ -22,8 +22,16 @@ export const initKit = Extension.create<InitOption>({
           throw new Error(`Has same key config {${key}}`)
         }
         keySet.add(key)
-        if (this.options[key] !== false) {
-          return extension.configure(this.options[key])
+
+        const itemOption = this.options[key]
+        let result = extension
+
+        if (itemOption !== false) {
+          if (itemOption) {
+            // @ts-ignore
+            result = extension.extend(itemOption.extend)
+          }
+          return result.configure(itemOption)
         }
         return undefined
       })
@@ -31,4 +39,4 @@ export const initKit = Extension.create<InitOption>({
   },
 })
 
-export { ExtensionOptionItem } from './types'
+export type { ExtensionOptionItem } from './types'

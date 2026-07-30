@@ -1,0 +1,94 @@
+// ============================================================
+// _collapsible.scss — 折叠区域
+// ============================================================
+
+@layer components {
+  .tiptap-editor .ProseMirror .collapsible {
+    @apply my-3 overflow-hidden rounded-md transition-shadow;
+    border: 1px solid theme('colors.neutral.200');
+  }
+
+  .dark .tiptap-editor .ProseMirror .collapsible {
+    border-color: theme('colors.neutral.700');
+  }
+
+  .tiptap-editor .ProseMirror .collapsible:hover {
+    box-shadow: theme('boxShadow.sm');
+  }
+
+  // 折叠头部
+  .tiptap-editor .ProseMirror .collapsible > .collapsible-header,
+  .tiptap-editor .ProseMirror .collapsible summary {
+    @apply flex items-center gap-2 px-3 py-2 cursor-pointer select-none list-none font-medium transition-colors;
+    background-color: theme('colors.neutral.50');
+    color: theme('colors.neutral.900');
+  }
+
+  .dark .tiptap-editor .ProseMirror .collapsible > .collapsible-header,
+  .dark .tiptap-editor .ProseMirror .collapsible summary {
+    background-color: theme('colors.neutral.900');
+    color: theme('colors.neutral.100');
+  }
+
+  .tiptap-editor .ProseMirror .collapsible > .collapsible-header:hover,
+  .tiptap-editor .ProseMirror .collapsible summary:hover {
+    @apply bg-neutral-100;
+  }
+
+  .dark .tiptap-editor .ProseMirror .collapsible > .collapsible-header:hover,
+  .dark .tiptap-editor .ProseMirror .collapsible summary:hover {
+    @apply bg-neutral-800;
+  }
+
+  // 去掉 Safari 默认箭头
+  .tiptap-editor .ProseMirror .collapsible summary::-webkit-details-marker {
+    @apply hidden;
+  }
+
+  // 箭头
+  .tiptap-editor .ProseMirror .collapsible > .collapsible-header::before,
+  .tiptap-editor .ProseMirror .collapsible summary::before {
+    @apply inline-flex items-center justify-center transition-transform;
+    content: '▶';
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    color: theme('colors.neutral.400');
+    flex-shrink: 0;
+  }
+
+  // 展开态
+  .tiptap-editor .ProseMirror .collapsible[open] > .collapsible-header::before,
+  .tiptap-editor .ProseMirror .collapsible[open] summary::before {
+    @apply rotate-90;
+  }
+
+  // 内容区
+  .tiptap-editor .ProseMirror .collapsible > .collapsible-content {
+    @apply px-4 py-3;
+    background-color: theme('colors.white');
+    animation: collapsibleOpen 200ms ease;
+  }
+
+  .dark .tiptap-editor .ProseMirror .collapsible > .collapsible-content {
+    background-color: theme('colors.neutral.950');
+  }
+
+  @keyframes collapsibleOpen {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .tiptap-editor .ProseMirror .collapsible > .collapsible-content > *:first-child {
+    @apply mt-0;
+  }
+
+  .tiptap-editor .ProseMirror .collapsible > .collapsible-content > *:last-child {
+    @apply mb-0;
+  }
+
+  // 嵌套
+  .tiptap-editor .ProseMirror .collapsible .collapsible {
+    @apply my-2;
+  }
+}

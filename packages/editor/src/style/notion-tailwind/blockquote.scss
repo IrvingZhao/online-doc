@@ -1,0 +1,69 @@
+// ============================================================
+// _blockquote.scss — 引用块
+// ============================================================
+
+@layer base {
+  .tiptap-editor .ProseMirror blockquote {
+    @apply relative my-4 pl-4 pr-4 py-2 transition-colors;
+    border-left: 3px solid theme('colors.neutral.300');
+    background-color: theme('colors.neutral.50');
+    border-radius: 0 theme('borderRadius.md') theme('borderRadius.md') 0;
+    color: theme('colors.neutral.600');
+    line-height: theme('lineHeight.relaxed');
+  }
+
+  .dark .tiptap-editor .ProseMirror blockquote {
+    border-left-color: theme('colors.neutral.600');
+    background-color: theme('colors.neutral.900');
+    color: theme('colors.neutral.400');
+  }
+
+  // 嵌套引用
+  .tiptap-editor .ProseMirror blockquote blockquote {
+    @apply my-2;
+    border-left-color: theme('colors.neutral.400');
+  }
+
+  // 引用内段落
+  .tiptap-editor .ProseMirror blockquote p {
+    @apply my-1;
+    color: theme('colors.neutral.600');
+  }
+
+  .dark .tiptap-editor .ProseMirror blockquote p {
+    color: theme('colors.neutral.400');
+  }
+
+  .tiptap-editor .ProseMirror blockquote p:first-child {
+    @apply mt-0;
+  }
+
+  .tiptap-editor .ProseMirror blockquote p:last-child {
+    @apply mb-0;
+  }
+
+  // hover 效果
+  .tiptap-editor .ProseMirror blockquote:hover {
+    @apply transition-colors;
+    border-left-color: theme('colors.blue.500');
+    background-color: theme('colors.blue.50');
+  }
+
+  .dark .tiptap-editor .ProseMirror blockquote:hover {
+    border-left-color: theme('colors.blue.500');
+    background-color: theme('colors.blue.950');
+  }
+
+  // 引用内标题
+  .tiptap-editor .ProseMirror blockquote h1,
+  .tiptap-editor .ProseMirror blockquote h2,
+  .tiptap-editor .ProseMirror blockquote h3 {
+    @apply text-neutral-600 mt-3 mb-2;
+  }
+
+  .dark .tiptap-editor .ProseMirror blockquote h1,
+  .dark .tiptap-editor .ProseMirror blockquote h2,
+  .dark .tiptap-editor .ProseMirror blockquote h3 {
+    @apply text-neutral-400;
+  }
+}

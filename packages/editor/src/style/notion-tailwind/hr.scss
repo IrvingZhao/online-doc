@@ -1,0 +1,25 @@
+// ============================================================
+// _hr.scss — 水平分割线
+// ============================================================
+
+@layer base {
+  .tiptap-editor .ProseMirror hr {
+    @apply my-6 transition-colors border-0;
+    height: 1px;
+    background-color: theme('colors.neutral.200');
+  }
+
+  .dark .tiptap-editor .ProseMirror hr {
+    background-color: theme('colors.neutral.700');
+  }
+
+  .tiptap-editor .ProseMirror hr:hover {
+    @apply h-0.5;
+    background-color: theme('colors.neutral.400');
+  }
+
+  .tiptap-editor .ProseMirror hr.ProseMirror-selectednode {
+    @apply h-0.5 outline-none;
+    background-color: theme('colors.blue.500');
+  }
+}

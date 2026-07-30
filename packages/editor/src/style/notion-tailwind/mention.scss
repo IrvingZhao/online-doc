@@ -1,0 +1,151 @@
+// ============================================================
+// _mention.scss — @提及
+// ============================================================
+
+@layer components {
+  .tiptap-editor .ProseMirror .mention,
+  .tiptap-editor .ProseMirror span[data-type='mention'] {
+    @apply inline-flex items-center gap-1 px-1.5 py-0.5 text-[0.92em] font-medium rounded-sm transition-colors;
+    font-family: theme('fontFamily.sans');
+    background-color: theme('colors.blue.50');
+    color: theme('colors.blue.600');
+    border: 1px solid transparent;
+    white-space: nowrap;
+    vertical-align: baseline;
+    text-decoration: none;
+  }
+
+  .dark .tiptap-editor .ProseMirror .mention,
+  .dark .tiptap-editor .ProseMirror span[data-type='mention'] {
+    background-color: theme('colors.blue.950' / 40%);
+    color: theme('colors.blue.400');
+  }
+
+  .tiptap-editor .ProseMirror .mention:hover,
+  .tiptap-editor .ProseMirror span[data-type='mention']:hover {
+    @apply bg-blue-100;
+  }
+
+  .dark .tiptap-editor .ProseMirror .mention:hover,
+  .dark .tiptap-editor .ProseMirror span[data-type='mention']:hover {
+    @apply bg-blue-900/30;
+  }
+
+  // 选中态
+  .tiptap-editor .ProseMirror .mention.ProseMirror-selectednode,
+  .tiptap-editor .ProseMirror span[data-type='mention'].ProseMirror-selectednode {
+    @apply outline-2 outline-blue-500 outline-offset-1;
+    @apply bg-blue-100;
+  }
+
+  // 头像
+  .tiptap-editor .ProseMirror .mention .avatar {
+    @apply inline-flex items-center justify-center rounded-full text-[9px] font-semibold overflow-hidden shrink-0;
+    width: 16px;
+    height: 16px;
+    background-color: theme('colors.blue.500');
+    color: white;
+  }
+
+  .tiptap-editor .ProseMirror .mention .avatar img {
+    @apply w-full h-full object-cover;
+  }
+
+  // @ 符号
+  .tiptap-editor .ProseMirror .mention::before,
+  .tiptap-editor .ProseMirror span[data-type='mention']::before {
+    content: '@';
+    font-weight: 600;
+    opacity: 0.7;
+  }
+
+  // ===== 变体 =====
+  .mention-page {
+    @apply bg-neutral-100 text-neutral-700 border-neutral-200 hover:bg-neutral-200;
+  }
+
+  .dark .mention-page {
+    @apply bg-neutral-800 text-neutral-300 border-neutral-700;
+  }
+
+  .mention-date {
+    @apply bg-yellow-50 text-yellow-700;
+  }
+
+  .dark .mention-date {
+    @apply bg-yellow-950 text-yellow-400;
+  }
+
+  .mention-reminder {
+    @apply bg-red-50 text-red-600;
+  }
+
+  .dark .mention-reminder {
+    @apply bg-red-950 text-red-400;
+  }
+}
+
+@layer components {
+  // ===== 提及建议列表 =====
+  .mention-suggestion-list {
+    @apply w-65 max-h-70 overflow-y-auto p-1.5 rounded-lg;
+    background-color: theme('colors.white');
+    border: 1px solid theme('colors.neutral.200');
+    box-shadow: theme('boxShadow.xl');
+    z-index: theme('zIndex.40');
+  }
+
+  .dark .mention-suggestion-list {
+    background-color: theme('colors.neutral.900');
+    border-color: theme('colors.neutral.700');
+  }
+
+  .mention-suggestion-item {
+    @apply flex items-center gap-2 w-full text-left cursor-pointer rounded-md;
+    padding: 6px 8px;
+    border: none;
+    background: transparent;
+    transition: background-color 120ms ease;
+  }
+
+  .mention-suggestion-item:hover,
+  .mention-suggestion-item.is-selected {
+    @apply bg-neutral-100;
+  }
+
+  .dark .mention-suggestion-item:hover,
+  .dark .mention-suggestion-item.is-selected {
+    @apply bg-neutral-800;
+  }
+
+  .mention-suggestion-avatar {
+    @apply rounded-full shrink-0 flex items-center justify-center text-[11px] font-semibold;
+    width: 24px;
+    height: 24px;
+    background-color: theme('colors.blue.500');
+    color: white;
+    overflow: hidden;
+  }
+
+  .mention-suggestion-avatar img {
+    @apply w-full h-full object-cover;
+  }
+
+  .mention-suggestion-info {
+    @apply flex flex-col gap-px min-w-0;
+  }
+
+  .mention-suggestion-name {
+    @apply text-sm font-medium truncate;
+    color: theme('colors.neutral.900');
+  }
+
+  .dark .mention-suggestion-name {
+    color: theme('colors.neutral.100');
+  }
+
+  .mention-suggestion-email {
+    @apply text-xs truncate;
+    color: theme('colors.neutral.400');
+  }
+}

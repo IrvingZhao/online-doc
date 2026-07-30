@@ -1,0 +1,8 @@
+@import "./component/heading.css";
+@import "./component/blockquote.css";
+/*horizontalRule: HorizontalRule,*/
+@import "./component/image.css";
+/*detail: Details,*/
+/*detailSummary: DetailsSummary,*/
+/*detailContent: DetailsContent,*/
+/*mathematics: Mathematics,*/

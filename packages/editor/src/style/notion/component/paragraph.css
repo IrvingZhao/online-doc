@@ -1,0 +1,11 @@
+@layer base {
+  /*===== 段落 =====*/
+  .tiptap-editor .ProseMirror p {
+    @apply my-1.5 leading-normal;
+    letter-spacing: 0.01em;
+  }
+
+  .tiptap-editor .ProseMirror p + p {
+    @apply mt-1.5;
+  }
+}

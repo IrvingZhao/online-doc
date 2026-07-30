@@ -9,6 +9,8 @@
 
 import { Editor, wrappingInputRule } from '@tiptap/core'
 import { initKit } from './extensions'
+import './style/notion/styles.css'
+import 'katex/dist/katex.css'
 
 const editor = new Editor({
   extensions: [
@@ -35,3 +37,5 @@ const editor = new Editor({
 })
 
 editor.mount(document.getElementById('app')!)
+
+console.info('editor is ===== ', editor)

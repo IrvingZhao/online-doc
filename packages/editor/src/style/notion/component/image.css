@@ -1,0 +1,38 @@
+/*============================================================*/
+/*_image.scss — 图片*/
+/*============================================================*/
+
+@layer base {
+  .tiptap-editor .ProseMirror img {
+    @apply block max-w-full h-auto mx-auto my-4 rounded-lg transition-shadow shadow-sm;
+  }
+
+  .tiptap-editor .ProseMirror img:hover {
+    @apply shadow-md;
+  }
+
+  /*选中态*/
+  .tiptap-editor .ProseMirror img.ProseMirror-selectednode {
+    @apply outline-2 outline-blue-500 outline-offset-2 shadow-md;
+  }
+
+  /*图片容器*/
+  .tiptap-editor .ProseMirror .image-container {
+    @apply relative inline-block mx-auto text-center;
+  }
+
+  .tiptap-editor .ProseMirror .image-container img {
+    @apply m-0;
+  }
+
+  /*Caption*/
+  .tiptap-editor .ProseMirror .image-container figcaption,
+  .tiptap-editor .ProseMirror .caption {
+    @apply block mt-2 text-center text-sm italic text-neutral-400;
+  }
+
+  /*可拖拽调整*/
+  .tiptap-editor .ProseMirror img.ProseMirror-selectednode {
+    @apply resize overflow-hidden;
+  }
+}

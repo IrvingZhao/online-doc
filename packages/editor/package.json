@@ -37,6 +37,7 @@
     "@tiptap/extension-superscript": "catalog:",
     "@tiptap/extension-table": "catalog:",
     "@tiptap/extension-text": "catalog:",
+    "@tiptap/extension-text-align": "catalog:",
     "@tiptap/extension-text-style": "catalog:",
     "@tiptap/extension-underline": "catalog:",
     "@tiptap/extensions": "catalog:",
@@ -46,6 +47,9 @@
   },
   "private": true,
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "sass": "^1.102.0",
+    "tailwindcss": "^4.3.3",
     "vite": "^8.1.4"
   }
 }

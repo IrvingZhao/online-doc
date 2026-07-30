@@ -7,6 +7,7 @@ import { Link } from '@tiptap/extension-link'
 import { Underline } from '@tiptap/extension-underline'
 import { Highlight } from '@tiptap/extension-highlight'
 import { TextStyleKit } from '@tiptap/extension-text-style'
+import Code from '@tiptap/extension-code'
 import type { ExtensionsMap } from './types'
 
 export interface InlineOptions extends ExtensionsMap {
@@ -19,6 +20,7 @@ export interface InlineOptions extends ExtensionsMap {
   link: typeof Link
   highlight: typeof Highlight
   textStyle: typeof TextStyleKit
+  code: typeof Code
 }
 
 export function buildInlineExtensionMap(): ExtensionsMap {
@@ -32,6 +34,7 @@ export function buildInlineExtensionMap(): ExtensionsMap {
     link: Link,
     highlight: Highlight,
     textStyle: TextStyleKit,
+    code: Code,
   }
 }
 

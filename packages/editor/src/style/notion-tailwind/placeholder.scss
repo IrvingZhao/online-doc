@@ -1,0 +1,47 @@
+// ============================================================
+// _placeholder.scss — 占位提示
+// ============================================================
+
+@layer base {
+  // 空编辑器
+  .tiptap-editor .ProseMirror p.is-editor-empty:first-child::before,
+  .tiptap-editor .ProseMirror p.is-empty::before {
+    content: attr(data-placeholder);
+    @apply italic pointer-events-none float-left;
+    color: theme('colors.neutral.400');
+    height: 0;
+  }
+
+  .dark .tiptap-editor .ProseMirror p.is-editor-empty:first-child::before,
+  .dark .tiptap-editor .ProseMirror p.is-empty::before {
+    color: theme('colors.neutral.500');
+  }
+
+  // 聚焦时
+  .tiptap-editor .ProseMirror:focus-within p.is-editor-empty:first-child::before {
+    color: theme('colors.neutral.500');
+  }
+
+  // 标题占位
+  .tiptap-editor .ProseMirror h1.is-empty::before,
+  .tiptap-editor .ProseMirror h2.is-empty::before,
+  .tiptap-editor .ProseMirror h3.is-empty::before {
+    content: attr(data-placeholder);
+    @apply italic pointer-events-none;
+    color: theme('colors.neutral.400');
+  }
+
+  // 代码块占位
+  .tiptap-editor .ProseMirror pre.is-empty::before {
+    content: attr(data-placeholder);
+    @apply italic pointer-events-none;
+    color: theme('colors.neutral.400');
+  }
+
+  // 引用块占位
+  .tiptap-editor .ProseMirror blockquote.is-empty::before {
+    content: attr(data-placeholder);
+    @apply italic pointer-events-none;
+    color: theme('colors.neutral.400');
+  }
+}

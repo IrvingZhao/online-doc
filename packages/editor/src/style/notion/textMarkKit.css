@@ -1,0 +1,79 @@
+@layer base {
+
+  /*加粗*/
+  .tiptap-editor .ProseMirror strong,
+  .tiptap-editor .ProseMirror b {
+    @apply font-semibold text-inherit;
+  }
+
+  /*斜体*/
+  .tiptap-editor .ProseMirror em,
+  .tiptap-editor .ProseMirror i {
+    @apply italic text-inherit;
+  }
+
+  /*加粗+斜体*/
+  .tiptap-editor .ProseMirror strong em,
+  .tiptap-editor .ProseMirror em strong {
+    @apply font-semibold italic;
+  }
+
+  /*下划线*/
+  .tiptap-editor .ProseMirror u {
+    @apply underline decoration-1 underline-offset-2;
+  }
+
+  /*删除线*/
+  .tiptap-editor .ProseMirror s,
+  .tiptap-editor .ProseMirror strike,
+  .tiptap-editor .ProseMirror del {
+    @apply line-through;
+    @apply text-neutral-500 dark:text-neutral-400;
+  }
+
+  /*上标/下标*/
+  .tiptap-editor .ProseMirror sup {
+    @apply text-[0.75em] align-super;
+  }
+
+  .tiptap-editor .ProseMirror sub {
+    @apply text-[0.75em] align-sub;
+  }
+
+  /*高亮*/
+  .tiptap-editor .ProseMirror mark {
+    @apply px-1 rounded-sm;
+    @apply bg-yellow-200 text-neutral-900;
+    @apply dark:bg-yellow-600 dark:text-neutral-950;
+  }
+
+  /*====== 链接 ====== */
+  .tiptap-editor .ProseMirror a {
+    @apply transition-colors no-underline;
+    @apply border-b border-solid ;
+    @apply border-b-transparent text-blue-600;
+    @apply dark:text-blue-400;
+    @apply hover:border-blue-600 hover:text-blue-700;
+    @apply dark:hover:text-blue-300 dark:hover:border-blue-400;
+  }
+
+  /*可点击*/
+  .tiptap-editor .ProseMirror a[contenteditable='false'] {
+    @apply cursor-pointer;
+  }
+
+  /*外部链接图标*/
+  .tiptap-editor .ProseMirror a[target='_blank']::after {
+    content: '↗';
+    @apply inline-block ml-0.5 text-xs;
+    @apply text-neutral-400;
+    @apply hover:text-blue-600;
+    @apply dark:hover:text-blue-400;
+  }
+
+  /*选中态*/
+  .tiptap-editor .ProseMirror a.ProseMirror-selectednode {
+    @apply outline-2 outline-offset-2 rounded-sm;
+    @apply outline-blue-500;
+  }
+}

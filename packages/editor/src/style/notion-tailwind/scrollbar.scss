@@ -1,0 +1,48 @@
+// ============================================================
+// _scrollbar.scss — 滚动条美化
+// ============================================================
+
+@layer base {
+  // Webkit
+  .tiptap-editor ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  .tiptap-editor ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .tiptap-editor ::-webkit-scrollbar-thumb {
+    @apply rounded-full;
+    background-color: theme('colors.black' / 15%);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    transition: background-color 200ms ease;
+  }
+
+  .tiptap-editor ::-webkit-scrollbar-thumb:hover {
+    background-color: theme('colors.black' / 30%);
+    background-clip: padding-box;
+  }
+
+  // Firefox
+  .tiptap-editor {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.black' / 15%) transparent;
+  }
+
+  // 暗色
+  .dark .tiptap-editor ::-webkit-scrollbar-thumb {
+    background-color: theme('colors.white' / 12%);
+    background-clip: padding-box;
+  }
+
+  .dark .tiptap-editor ::-webkit-scrollbar-thumb:hover {
+    background-color: theme('colors.white' / 25%);
+    background-clip: padding-box;
+  }
+
+  .dark .tiptap-editor {
+    scrollbar-color: theme('colors.white' / 12%) transparent;
+  }
+}

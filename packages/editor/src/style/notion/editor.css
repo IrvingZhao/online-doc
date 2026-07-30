@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@layer base {
+  .tiptap-editor {
+    @apply relative w-full min-h-full outline-none antialiased font-sans text-base/normal;
+    @apply bg-white text-neutral-900;
+    @apply dark:bg-neutral-950 dark:text-neutral-50;
+  }
+
+  .tiptap-editor .ProseMirror {
+    @apply relative min-h-50 mx-auto outline-none py-8 px-12;
+    max-width: 760px;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    /*-webkit-font-variant-ligatures: none;*/
+    font-variant-ligatures: none;
+    font-feature-settings: 'liga' 0;
+  }
+
+  .tiptap-editor .ProseMirror[contenteditable='true'] {
+    @apply cursor-text;
+  }
+
+  .tiptap-editor .ProseMirror[contenteditable='false'] {
+    @apply cursor-default;
+  }
+
+  .tiptap-editor--full-width .ProseMirror {
+    @apply max-w-full;
+  }
+
+  .tiptap-editor--disabled {
+    @apply opacity-60 pointer-events-none;
+  }
+
+  .tiptap-editor .ProseMirror > p:only-child:empty::after {
+    content: '\00a0';
+  }
+}

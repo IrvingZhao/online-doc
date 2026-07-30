@@ -1,0 +1,78 @@
+// ============================================================
+// _selection.scss — 选中 & 聚焦状态
+// ============================================================
+
+@layer base {
+  // ===== 文本选区 =====
+  .tiptap-editor .ProseMirror ::selection {
+    background-color: theme('colors.blue.200' / 50%);
+    color: inherit;
+  }
+
+  .dark .tiptap-editor .ProseMirror ::selection {
+    background-color: theme('colors.blue.400' / 35%);
+  }
+
+  // Firefox
+  .tiptap-editor .ProseMirror ::-moz-selection {
+    background-color: theme('colors.blue.200' / 50%);
+  }
+
+  .dark .tiptap-editor .ProseMirror ::-moz-selection {
+    background-color: theme('colors.blue.400' / 35%);
+  }
+
+  // ===== 节点选中 =====
+  .tiptap-editor .ProseMirror .ProseMirror-selectednode {
+    @apply outline-2 outline-blue-500 outline-offset-2 rounded-sm;
+  }
+
+  // 图片选中
+  .tiptap-editor .ProseMirror img.ProseMirror-selectednode {
+    @apply outline-2 outline-blue-500 outline-offset-1;
+  }
+
+  // 代码块选中
+  .tiptap-editor .ProseMirror pre.ProseMirror-selectednode {
+    @apply outline-2 outline-blue-500 outline-offset-[-2px];
+  }
+
+  // 表格单元格选中
+  .tiptap-editor .ProseMirror table td.ProseMirror-selectednode,
+  .tiptap-editor .ProseMirror table th.ProseMirror-selectednode {
+    @apply bg-blue-50;
+    outline: 2px solid theme('colors.blue.500');
+    outline-offset: -2px;
+  }
+
+  .dark .tiptap-editor .ProseMirror table td.ProseMirror-selectednode,
+  .dark .tiptap-editor .ProseMirror table th.ProseMirror-selectednode {
+    @apply bg-blue-950;
+  }
+
+  // ===== 协作光标 =====
+  .tiptap-editor .ProseMirror .collaboration-cursor__caret {
+    @apply relative pointer-events-none;
+    margin-left: -1px;
+    margin-right: -1px;
+    border-left: 1px solid theme('colors.blue.500');
+    border-right: 1px solid theme('colors.blue.500');
+    word-break: normal;
+  }
+
+  .tiptap-editor .ProseMirror .collaboration-cursor__label {
+    @apply absolute top-0 left-0 text-xs font-medium text-white;
+    transform: translateY(-100%);
+    background-color: theme('colors.blue.500');
+    padding: 1px 4px;
+    border-radius: theme('borderRadius.sm');
+    white-space: nowrap;
+    user-select: none;
+  }
+
+  // ===== 可交互元素 focus =====
+  .tiptap-editor .ProseMirror a:focus-visible,
+  .tiptap-editor .ProseMirror button:focus-visible {
+    @apply outline-2 outline-blue-500 outline-offset-2 rounded-sm;
+  }
+}

@@ -1,0 +1,50 @@
+@layer base {
+
+  /* ===== 标题通用颜色 =====*/
+  .tiptap-editor .ProseMirror h1,
+  .tiptap-editor .ProseMirror h2,
+  .tiptap-editor .ProseMirror h3,
+  .tiptap-editor .ProseMirror h4,
+  .tiptap-editor .ProseMirror h5 {
+    @apply font-semibold;
+    @apply text-neutral-900;
+    @apply dark:text-neutral-100;
+  }
+
+  /*===== H1 =====*/
+  .tiptap-editor .ProseMirror h1 {
+    @apply text-5xl font-bold leading-tight mt-8 mb-4;
+    letter-spacing: -0.02em;
+  }
+
+  /*===== H2 =====*/
+  .tiptap-editor .ProseMirror h2 {
+    @apply text-3xl leading-snug mt-6 mb-3;
+    letter-spacing: -0.015em;
+  }
+
+  /*===== H3 =====*/
+  .tiptap-editor .ProseMirror h3 {
+    @apply text-2xl leading-snug mt-5 mb-3;
+    letter-spacing: -0.01em;
+  }
+
+  /*===== H4 =====*/
+  .tiptap-editor .ProseMirror h4 {
+    @apply text-xl mt-4 mb-2;
+  }
+
+  /*===== H5 =====*/
+  .tiptap-editor .ProseMirror h5 {
+    @apply text-lg mt-4 mb-2;
+  }
+
+  /*===== H6 =====*/
+  .tiptap-editor .ProseMirror h6 {
+    @apply text-base mt-3 mb-2 uppercase font-semibold;
+    @apply text-neutral-500;
+    @apply dark:text-neutral-400;
+    letter-spacing: 0.05em;
+  }
+
+}

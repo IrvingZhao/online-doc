@@ -1,0 +1,68 @@
+/*// ============================================================*/
+/*// styles.scss — Tiptap Notion 风格样式入口*/
+/*// 完全使用 Tailwind 自带工具类（@apply）*/
+/*// Sass 仅用于模块化组织，不定义任何变量*/
+/*// ============================================================*/
+/*@use "tailwindcss";*/
+
+@import "tailwindcss";
+@import "editor.css";
+@import "baseKit.css";
+@import "blockKit.css";
+@import "textMarkKit.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*// 1. 编辑器容器*/
+/*@use "editor.css";*/
+/*//*/
+/*//// 2. 排版（段落 + 标题）*/
+/*//@import "typography";*/
+/*//*/
+/*//// 3. 行内格式（加粗/斜体/下划线/删除线/行内代码/高亮）*/
+/*//@import "inline";*/
+/*//*/
+/*//// 4. 代码块*/
+/*//@import "code-block";*/
+/*//*/
+/*//// 5. 引用块*/
+/*//@import "blockquote";*/
+/*//*/
+/*//// 6. 列表（有序/无序/任务）*/
+/*//@import "list";*/
+/*//*/
+/*//// 7. 链接*/
+/*//@import "link";*/
+/*//*/
+/*//// 8. 图片*/
+/*//@import "image";*/
+/*//*/
+/*//// 9. 分割线*/
+/*//@import "hr";*/
+/*//*/
+/*//// 10. 表格*/
+/*//@import "table";*/
+/*//*/
+/*//// 11. 占位提示*/
+/*//@import "placeholder";*/
+/*//*/
+/*//// 12. 选中 & 聚焦*/
+/*//@import "selection";*/
+/*//*/
+/*//// 13. 气泡菜单 & 斜杠菜单*/
+/*//@import "bubble-menu";*/
+/*//*/
+/*//// 14. 拖拽手柄 & 块操作*/
+/*//@import "drag-handle";*/
+/*//*/
+/*//// 15. 标签*/
+/*//@import "tag";*/
+/*//*/
+/*//// 16. 提及*/
+/*//@import "mention";*/
+/*//*/
+/*//// 17. 折叠区域*/
+/*//@import "collapsible";*/
+/*//*/
+/*//// 18. 滚动条*/
+/*//@import "scrollbar";*/

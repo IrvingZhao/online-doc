@@ -1,0 +1,50 @@
+/*============================================================*/
+/*blockquote.scss — 引用块*/
+/*============================================================*/
+
+@layer base {
+  .tiptap-editor .ProseMirror blockquote {
+    @apply relative my-4 pl-4 pr-4 py-2 transition-colors;
+    @apply border-s-3 border-solid rounded-r-md leading-relaxed;
+    @apply border-neutral-300 bg-neutral-50 text-neutral-600;
+    @apply dark:border-neutral-600 dark:bg-neutral-900 text-neutral-400;
+  }
+
+  /*嵌套引用*/
+  .tiptap-editor .ProseMirror blockquote blockquote {
+    @apply my-2;
+    @apply text-neutral-400;
+  }
+
+  /*引用内段落*/
+  .tiptap-editor .ProseMirror blockquote p {
+    @apply my-1;
+    @apply text-neutral-600;
+    @apply dark:text-neutral-400;
+  }
+
+  .tiptap-editor .ProseMirror blockquote p:first-child {
+    @apply mt-0;
+  }
+
+  .tiptap-editor .ProseMirror blockquote p:last-child {
+    @apply mb-0;
+  }
+
+  /*hover 效果*/
+  .tiptap-editor .ProseMirror blockquote:hover {
+    @apply transition-colors;
+    @apply border-blue-500 bg-blue-50;
+    @apply dark:border-blue-900 dark:bg-blue-950;
+  }
+
+  /*引用内标题*/
+  .tiptap-editor .ProseMirror blockquote h1,
+  .tiptap-editor .ProseMirror blockquote h2,
+  .tiptap-editor .ProseMirror blockquote h3 {
+    @apply mt-3 mb-2;
+    @apply text-neutral-600;
+    @apply dark:text-neutral-400;
+  }
+
+}

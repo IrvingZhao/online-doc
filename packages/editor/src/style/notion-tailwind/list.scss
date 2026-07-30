@@ -1,0 +1,121 @@
+// ============================================================
+// _list.scss — 有序/无序/任务列表
+// ============================================================
+
+@layer base {
+  // ===== 通用列表容器 =====
+  .tiptap-editor .ProseMirror ul,
+  .tiptap-editor .ProseMirror ol {
+    @apply my-1.5 pl-6;
+  }
+
+  .tiptap-editor .ProseMirror li {
+    @apply my-0.5 leading-normal;
+  }
+
+  // 列表中的段落
+  .tiptap-editor .ProseMirror li p {
+    @apply m-0;
+  }
+
+  // 嵌套列表
+  .tiptap-editor .ProseMirror li > ul,
+  .tiptap-editor .ProseMirror li > ol {
+    @apply my-0.5;
+    padding-left: theme('spacing.6');
+  }
+
+  // ===== 无序列表 =====
+  .tiptap-editor .ProseMirror ul {
+    @apply list-disc;
+  }
+
+  .tiptap-editor .ProseMirror ul ul {
+    @apply list-[circle];
+  }
+
+  .tiptap-editor .ProseMirror ul ul ul {
+    @apply list-square;
+  }
+
+  .tiptap-editor .ProseMirror ul li::marker {
+    color: theme('colors.neutral.400');
+  }
+
+  // ===== 有序列表 =====
+  .tiptap-editor .ProseMirror ol {
+    @apply list-decimal;
+  }
+
+  .tiptap-editor .ProseMirror ol ol {
+    @apply list-[lower-alpha];
+  }
+
+  .tiptap-editor .ProseMirror ol ol ol {
+    @apply list-[lower-roman];
+  }
+
+  .tiptap-editor .ProseMirror ol li::marker {
+    @apply font-medium;
+    color: theme('colors.neutral.400');
+  }
+
+  // ===== 任务列表 =====
+  .tiptap-editor .ProseMirror ul[data-type='taskList'] {
+    @apply list-none pl-2;
+  }
+
+  .tiptap-editor .ProseMirror ul[data-type='taskList'] li {
+    @apply flex items-start gap-2 my-0.5;
+  }
+
+  // 复选框
+  .tiptap-editor .ProseMirror ul[data-type='taskList'] li > label {
+    @apply inline-flex items-center justify-center shrink-0 mt-1;
+    width: 16px;
+    height: 16px;
+  }
+
+  .tiptap-editor .ProseMirror ul[data-type='taskList'] li > label > input[type='checkbox'] {
+    @apply appearance-none w-4 h-4 rounded-sm cursor-pointer transition-colors;
+    border: 1.5px solid theme('colors.neutral.300');
+    margin: 0;
+  }
+
+  .dark .tiptap-editor .ProseMirror ul[data-type='taskList'] li > label > input[type='checkbox'] {
+    border-color: theme('colors.neutral.600');
+    background-color: theme('colors.neutral.800');
+  }
+
+  .tiptap-editor .ProseMirror ul[data-type='taskList'] li > label > input[type='checkbox']:hover {
+    @apply border-blue-500;
+    background-color: theme('colors.blue.50');
+  }
+
+  .tiptap-editor .ProseMirror ul[data-type='taskList'] li > label > input[type='checkbox']:checked {
+    @apply bg-blue-500 border-blue-500;
+  }
+
+  // 选中勾号
+  .tiptap-editor .ProseMirror ul[data-type='taskList'] li > label > input[type='checkbox']:checked::after {
+    content: '';
+    @apply absolute block;
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    left: 5px;
+    top: 2px;
+  }
+
+  // 已完成任务文本
+  .tiptap-editor .ProseMirror ul[data-type='taskList'] li[data-checked='true'] > div {
+    @apply line-through text-neutral-400 dark:text-neutral-500;
+  }
+
+  // 任务列表内容容器
+  .tiptap-editor .ProseMirror ul[data-type='taskList'] li > div {
+    @apply flex-1 min-w-0;
+  }
+}

@@ -9,6 +9,7 @@ import { Emoji } from '@tiptap/extension-emoji'
 import { Mathematics } from '@tiptap/extension-mathematics'
 import { Mention } from '@tiptap/extension-mention'
 import { TableKit } from '@tiptap/extension-table'
+import CodeBlock from '@tiptap/extension-code-block'
 import type { ExtensionsMap } from './types'
 
 export interface BlockOptions extends ExtensionsMap {
@@ -25,6 +26,7 @@ export interface BlockOptions extends ExtensionsMap {
   math: typeof Mathematics
   mention: typeof Mention
   table: typeof TableKit
+  codeBlock: typeof CodeBlock
 }
 
 // TODO mention 调整位置，应该算 inline，emoji 也应该算 inline
@@ -45,5 +47,6 @@ export function buildBlockExtensionsMap(): ExtensionsMap {
     math: Mathematics,
     mention: Mention,
     table: TableKit,
+    codeBlock: CodeBlock,
   }
 }

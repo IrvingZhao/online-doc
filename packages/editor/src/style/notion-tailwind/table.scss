@@ -1,0 +1,82 @@
+// ============================================================
+// _table.scss — 表格
+// ============================================================
+
+@layer base {
+  .tiptap-editor .ProseMirror table {
+    @apply w-full border-collapse my-4 overflow-hidden text-sm table-fixed;
+    border-radius: theme('borderRadius.md');
+  }
+
+  // 滚动容器
+  .tiptap-editor .ProseMirror .table-wrapper {
+    @apply w-full overflow-x-auto my-4;
+  }
+
+  // 单元格通用
+  .tiptap-editor .ProseMirror table td,
+  .tiptap-editor .ProseMirror table th {
+    @apply relative min-w-[80px] p-2 align-top;
+    border: 1px solid theme('colors.neutral.200');
+    line-height: theme('lineHeight.normal');
+    word-wrap: break-word;
+  }
+
+  .dark .tiptap-editor .ProseMirror table td,
+  .dark .tiptap-editor .ProseMirror table th {
+    border-color: theme('colors.neutral.700');
+  }
+
+  // 表头
+  .tiptap-editor .ProseMirror table th {
+    @apply bg-neutral-50 font-semibold text-left;
+    color: theme('colors.neutral.900');
+  }
+
+  .dark .tiptap-editor .ProseMirror table th {
+    @apply bg-neutral-900;
+    color: theme('colors.neutral.100');
+  }
+
+  .tiptap-editor .ProseMirror table th:hover {
+    @apply bg-neutral-100;
+  }
+
+  .dark .tiptap-editor .ProseMirror table th:hover {
+    @apply bg-neutral-800;
+  }
+
+  // 单元格 hover
+  .tiptap-editor .ProseMirror table td:hover {
+    @apply bg-neutral-50;
+  }
+
+  .dark .tiptap-editor .ProseMirror table td:hover {
+    @apply bg-neutral-900;
+  }
+
+  // 选中单元格
+  .tiptap-editor .ProseMirror table td.ProseMirror-selectednode,
+  .tiptap-editor .ProseMirror table th.ProseMirror-selectednode {
+    @apply bg-blue-50;
+    outline: 2px solid theme('colors.blue.500');
+    outline-offset: -2px;
+  }
+
+  .dark .tiptap-editor .ProseMirror table td.ProseMirror-selectednode,
+  .dark .tiptap-editor .ProseMirror table th.ProseMirror-selectednode {
+    @apply bg-blue-950;
+  }
+
+  // 空单元格
+  .tiptap-editor .ProseMirror table td:empty::after,
+  .tiptap-editor .ProseMirror table th:empty::after {
+    content: '\00a0';
+  }
+
+  // 表格内段落
+  .tiptap-editor .ProseMirror table td p,
+  .tiptap-editor .ProseMirror table th p {
+    @apply m-0;
+  }
+}

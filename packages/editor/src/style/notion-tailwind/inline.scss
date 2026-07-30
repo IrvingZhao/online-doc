@@ -1,0 +1,30 @@
+// ============================================================
+// _inline.scss — 行内格式
+// 加粗/斜体/下划线/删除线/行内代码/高亮
+// ============================================================
+
+@layer base {
+
+
+  // 行内代码
+  .tiptap-editor .ProseMirror code {
+    @apply font-mono text-[0.875em] px-1.5 py-0.5 rounded-sm;
+    background-color: theme('colors.neutral.100');
+    color: theme('colors.red.500');
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .dark .tiptap-editor .ProseMirror code {
+    background-color: theme('colors.neutral.800');
+    color: theme('colors.red.400');
+  }
+
+  // 代码块内的 code 不处理
+  .tiptap-editor .ProseMirror pre code {
+    @apply p-0 bg-transparent text-inherit;
+    font-size: inherit;
+    border-radius: 0;
+  }
+
+}

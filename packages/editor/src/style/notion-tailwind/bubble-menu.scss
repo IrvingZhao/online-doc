@@ -1,0 +1,185 @@
+// ============================================================
+// _bubble-menu.scss — 气泡菜单 & 斜杠命令菜单
+// ============================================================
+
+@layer components {
+  // ===== 气泡菜单容器 =====
+  .tiptap-bubble-menu,
+  .bubble-menu {
+    @apply flex items-center gap-0.5 p-1 rounded-lg;
+    background-color: theme('colors.white');
+    border: 1px solid theme('colors.neutral.200');
+    box-shadow: theme('boxShadow.lg');
+    backdrop-filter: blur(12px);
+    z-index: theme('zIndex.40');
+    animation: bubbleMenuIn 120ms ease;
+  }
+
+  @keyframes bubbleMenuIn {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  // 菜单按钮
+  .tiptap-bubble-menu button,
+  .bubble-menu button {
+    @apply inline-flex items-center justify-center w-7 h-7 p-0 rounded-md transition-colors;
+    border: none;
+    background: transparent;
+    color: theme('colors.neutral.600');
+    font-size: 14px;
+  }
+
+  .dark .tiptap-bubble-menu button,
+  .dark .bubble-menu button {
+    color: theme('colors.neutral.400');
+  }
+
+  .tiptap-bubble-menu button:hover,
+  .bubble-menu button:hover {
+    @apply bg-neutral-100;
+    color: theme('colors.neutral.900');
+  }
+
+  .dark .tiptap-bubble-menu button:hover,
+  .dark .bubble-menu button:hover {
+    @apply bg-neutral-800;
+    color: theme('colors.white');
+  }
+
+  .tiptap-bubble-menu button.is-active,
+  .bubble-menu button.is-active {
+    @apply bg-blue-50 text-blue-600;
+  }
+
+  .dark .tiptap-bubble-menu button.is-active,
+  .dark .bubble-menu button.is-active {
+    @apply bg-blue-950 text-blue-400;
+  }
+
+  .tiptap-bubble-menu button:disabled,
+  .bubble-menu button:disabled {
+    @apply opacity-40 cursor-not-allowed;
+  }
+
+  // 分隔线
+  .tiptap-bubble-menu .divider,
+  .bubble-menu .divider {
+    @apply w-px h-5 mx-1;
+    background-color: theme('colors.neutral.200');
+  }
+
+  .dark .tiptap-bubble-menu .divider,
+  .dark .bubble-menu .divider {
+    background-color: theme('colors.neutral.700');
+  }
+
+  // 下拉触发器
+  .tiptap-bubble-menu .dropdown-trigger,
+  .bubble-menu .dropdown-trigger {
+    @apply inline-flex items-center gap-0.5 px-1.5 h-7 rounded-md transition-colors;
+    border: none;
+    background: transparent;
+    color: theme('colors.neutral.600');
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .tiptap-bubble-menu .dropdown-trigger:hover,
+  .bubble-menu .dropdown-trigger:hover {
+    @apply bg-neutral-100 text-neutral-900;
+  }
+
+  .dark .tiptap-bubble-menu .dropdown-trigger:hover,
+  .dark .bubble-menu .dropdown-trigger:hover {
+    @apply bg-neutral-800 text-white;
+  }
+}
+
+@layer components {
+  // ===== 浮动菜单 =====
+  .tiptap-floating-menu,
+  .floating-menu {
+    @apply flex items-center gap-0.5 p-1 rounded-lg;
+    background-color: theme('colors.white');
+    border: 1px solid theme('colors.neutral.200');
+    box-shadow: theme('boxShadow.md');
+    z-index: theme('zIndex.40');
+  }
+
+  .dark .tiptap-floating-menu,
+  .dark .floating-menu {
+    background-color: theme('colors.neutral.900');
+    border-color: theme('colors.neutral.700');
+  }
+}
+
+@layer components {
+  // ===== 斜杠命令菜单 =====
+  .slash-menu {
+    @apply w-70 max-h-90 overflow-y-auto p-1.5 rounded-lg;
+    background-color: theme('colors.white');
+    border: 1px solid theme('colors.neutral.200');
+    box-shadow: theme('boxShadow.xl');
+    z-index: theme('zIndex.40');
+  }
+
+  .dark .slash-menu {
+    background-color: theme('colors.neutral.900');
+    border-color: theme('colors.neutral.700');
+  }
+
+  .slash-menu-item {
+    @apply flex items-center gap-2.5 w-full text-left cursor-pointer rounded-md;
+    padding: 8px 10px;
+    border: none;
+    background: transparent;
+    transition: background-color 120ms ease;
+  }
+
+  .slash-menu-item:hover,
+  .slash-menu-item.is-selected {
+    @apply bg-neutral-100;
+  }
+
+  .dark .slash-menu-item:hover,
+  .dark .slash-menu-item.is-selected {
+    @apply bg-neutral-800;
+  }
+
+  .slash-menu-item-icon {
+    @apply flex items-center justify-center rounded-md shrink-0;
+    width: 36px;
+    height: 36px;
+    background-color: theme('colors.neutral.100');
+    font-size: 18px;
+  }
+
+  .dark .slash-menu-item-icon {
+    background-color: theme('colors.neutral.800');
+  }
+
+  .slash-menu-item-content {
+    @apply flex flex-col gap-0.5 min-w-0;
+  }
+
+  .slash-menu-item-title {
+    @apply text-sm font-medium;
+    color: theme('colors.neutral.900');
+  }
+
+  .dark .slash-menu-item-title {
+    color: theme('colors.neutral.100');
+  }
+
+  .slash-menu-item-description {
+    @apply text-xs truncate;
+    color: theme('colors.neutral.400');
+  }
+}

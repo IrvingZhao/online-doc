@@ -1,0 +1,111 @@
+// ============================================================
+// _drag-handle.scss — 拖拽手柄 & 块级操作
+// ============================================================
+
+@layer components {
+  .tiptap-editor .ProseMirror > * {
+    @apply relative;
+  }
+
+  // ===== 拖拽手柄 =====
+  .tiptap-editor .drag-handle {
+    @apply absolute left-[-28px] top-1/2 -translate-y-1/2;
+    @apply hidden items-center justify-center w-5 h-5 cursor-grab transition-opacity;
+    color: theme('colors.neutral.400');
+    opacity: 0;
+    z-index: 10;
+  }
+
+  .tiptap-editor .ProseMirror > *:hover > .drag-handle {
+    @apply flex;
+    opacity: 1;
+  }
+
+  .tiptap-editor .drag-handle:active {
+    @apply cursor-grabbing;
+    color: theme('colors.blue.500');
+  }
+
+  .tiptap-editor .drag-handle::before {
+    content: '⋮⋮';
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  // ===== 添加块按钮 =====
+  .tiptap-editor .add-block-button {
+    @apply absolute left-[-28px] top-1/2 -translate-y-1/2;
+    @apply hidden items-center justify-center w-5 h-5 rounded-sm transition-colors;
+    border: none;
+    background: transparent;
+    color: theme('colors.neutral.400');
+    font-size: 16px;
+    line-height: 1;
+    z-index: 10;
+  }
+
+  .tiptap-editor .ProseMirror > *:hover > .add-block-button {
+    @apply flex;
+  }
+
+  .tiptap-editor .add-block-button:hover {
+    @apply bg-neutral-100;
+    color: theme('colors.neutral.900');
+  }
+
+  .dark .tiptap-editor .add-block-button:hover {
+    @apply bg-neutral-800;
+    color: theme('colors.white');
+  }
+
+  // ===== 块操作菜单 =====
+  .tiptap-editor .block-actions {
+    @apply absolute right-[-32px] top-1/2 -translate-y-1/2;
+    @apply hidden flex-col gap-0.5;
+    z-index: 10;
+  }
+
+  .tiptap-editor .ProseMirror > *:hover > .block-actions {
+    @apply flex;
+  }
+
+  .tiptap-editor .block-actions button {
+    @apply w-6 h-6 rounded-sm transition-colors;
+    border: none;
+    background: transparent;
+    color: theme('colors.neutral.400');
+    font-size: 12px;
+  }
+
+  .tiptap-editor .block-actions button:hover {
+    @apply bg-neutral-100;
+    color: theme('colors.neutral.900');
+  }
+
+  .dark .tiptap-editor .block-actions button:hover {
+    @apply bg-neutral-800;
+    color: theme('colors.white');
+  }
+
+  // ===== Dropcursor =====
+  .tiptap-editor .ProseMirror-dropcursor {
+    @apply border-t-2 border-blue-500;
+    margin-top: -2px;
+    border-radius: 1px;
+  }
+
+  // ===== 拖拽中 =====
+  .tiptap-editor .ProseMirror [data-drag-handle] {
+    @apply cursor-grab;
+  }
+
+  .tiptap-editor .ProseMirror [data-drag-handle]:active {
+    @apply cursor-grabbing;
+  }
+
+  .tiptap-editor .ProseMirror .dragging {
+    @apply opacity-50;
+    border: 1px dashed theme('colors.blue.500');
+  }
+}

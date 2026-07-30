@@ -1,0 +1,73 @@
+// ============================================================
+// _tag.scss — 标签（彩色芯片）
+// ============================================================
+
+@layer components {
+  .tiptap-editor .ProseMirror .tag,
+  .tiptap-editor .ProseMirror span[data-type='tag'] {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded-full transition-colors;
+    font-family: theme('fontFamily.sans');
+    background-color: theme('colors.neutral.100');
+    color: theme('colors.neutral.600');
+    border: 1px solid transparent;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .dark .tiptap-editor .ProseMirror .tag,
+  .dark .tiptap-editor .ProseMirror span[data-type='tag'] {
+    background-color: theme('colors.neutral.800');
+    color: theme('colors.neutral.300');
+  }
+
+  .tiptap-editor .ProseMirror .tag:hover,
+  .tiptap-editor .ProseMirror span[data-type='tag']:hover {
+    @apply bg-neutral-200;
+  }
+
+  .dark .tiptap-editor .ProseMirror .tag:hover,
+  .dark .tiptap-editor .ProseMirror span[data-type='tag']:hover {
+    @apply bg-neutral-700;
+  }
+
+  // 可点击
+  .tiptap-editor .ProseMirror .tag.clickable,
+  .tiptap-editor .ProseMirror span[data-type='tag'][data-clickable='true'] {
+    @apply cursor-pointer;
+  }
+
+  // ===== 颜色变体 =====
+  .tag-blue   { @apply bg-blue-100 text-blue-700 border-blue-200 hover:bg-blue-200; }
+  .tag-green  { @apply bg-green-100 text-green-700 border-green-200 hover:bg-green-200; }
+  .tag-red    { @apply bg-red-100 text-red-700 border-red-200 hover:bg-red-200; }
+  .tag-yellow { @apply bg-yellow-100 text-yellow-700 border-yellow-200 hover:bg-yellow-200; }
+  .tag-purple { @apply bg-purple-100 text-purple-700 border-purple-200 hover:bg-purple-200; }
+  .tag-pink   { @apply bg-pink-100 text-pink-700 border-pink-200 hover:bg-pink-200; }
+  .tag-orange { @apply bg-orange-100 text-orange-700 border-orange-200 hover:bg-orange-200; }
+  .tag-gray   { @apply bg-neutral-100 text-neutral-600 border-neutral-200 hover:bg-neutral-200; }
+
+  .dark .tag-blue   { @apply bg-blue-950 text-blue-300 border-blue-900; }
+  .dark .tag-green  { @apply bg-green-950 text-green-300 border-green-900; }
+  .dark .tag-red    { @apply bg-red-950 text-red-300 border-red-900; }
+  .dark .tag-yellow { @apply bg-yellow-950 text-yellow-300 border-yellow-900; }
+  .dark .tag-purple { @apply bg-purple-950 text-purple-300 border-purple-900; }
+  .dark .tag-pink   { @apply bg-pink-950 text-pink-300 border-pink-900; }
+  .dark .tag-orange { @apply bg-orange-950 text-orange-300 border-orange-900; }
+  .dark .tag-gray   { @apply bg-neutral-800 text-neutral-300 border-neutral-700; }
+
+  // 关闭按钮
+  .tiptap-editor .ProseMirror .tag .remove {
+    @apply inline-flex items-center justify-center w-3.5 h-3.5 rounded-full transition-opacity;
+    border: none;
+    background: transparent;
+    color: inherit;
+    opacity: 0.5;
+    font-size: 10px;
+    line-height: 1;
+  }
+
+  .tiptap-editor .ProseMirror .tag .remove:hover {
+    opacity: 1;
+    @apply bg-black/10;
+  }
+}
