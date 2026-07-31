@@ -6,7 +6,7 @@ import LineHeight from '@tiptap/extension-text-style/line-height'
 import { TextStyle } from '@tiptap/extension-text-style/text-style'
 import { type ExtensionsMap, generateKitExtension } from '../base'
 
-export interface TextStyleKit extends ExtensionsMap {
+export interface TextStyleKitOption extends ExtensionsMap {
   color: typeof Color
   fontFamily: typeof FontFamily
   fontSize: typeof FontSize
@@ -15,7 +15,7 @@ export interface TextStyleKit extends ExtensionsMap {
   textStyle: typeof TextStyle
 }
 
-export const TextStyleKit = generateKitExtension<TextStyleKit>('TextStyleKit', {
+export const TextStyleKit = generateKitExtension<TextStyleKitOption>('TextStyleKit', {
   color: Color,
   fontFamily: FontFamily,
   fontSize: FontSize,

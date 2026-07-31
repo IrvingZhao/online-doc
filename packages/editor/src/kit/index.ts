@@ -46,3 +46,32 @@
 
 // Floating Menu：在空行上自动浮出工具栏 。
 // Bubble Menu：选中文字后弹出悬浮工具栏，常用于行内格式化
+
+import { Extension } from '@tiptap/core'
+import { BaseKit, BaseKitOption } from './BaseKit'
+import { BlockKit, BlockKitOption } from './BlockKit'
+import { TextMarkKit, TextMarkKitOption } from './TextMarkKit'
+import { TextStyleKit, TextStyleKitOption } from './TextStyleKit'
+import { ExtensionOptions } from '../base'
+import { ListKit, ListKitOption } from './ListKit'
+
+export interface InitKitOption
+  extends
+    ExtensionOptions<BaseKitOption>,
+    ExtensionOptions<BlockKitOption>,
+    ExtensionOptions<TextMarkKitOption>,
+    ExtensionOptions<TextStyleKitOption>,
+    ExtensionOptions<ListKitOption> {}
+
+export const initKit = Extension.create<InitKitOption>({
+  name: 'initKit',
+  addExtensions() {
+    return [
+      BaseKit.configure(this.options),
+      BlockKit.configure(this.options),
+      TextMarkKit.configure(this.options),
+      TextStyleKit.configure(this.options),
+      ListKit.configure(this.options),
+    ]
+  },
+})

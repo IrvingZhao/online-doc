@@ -8,13 +8,16 @@
 // 2. comment mark
 
 import { Editor, wrappingInputRule } from '@tiptap/core'
-import { initKit } from './extensions'
+import { initKit } from './kit'
 import './style/notion/styles.css'
 import 'katex/dist/katex.css'
 
 const editor = new Editor({
   extensions: [
     initKit.configure({
+      taskItem: {
+        nested: true,
+      },
       blockquote: {
         extend: {
           addInputRules() {
