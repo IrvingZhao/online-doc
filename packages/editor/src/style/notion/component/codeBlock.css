@@ -1,0 +1,50 @@
+@layer base {
+  .tiptap-editor .ProseMirror pre {
+    @apply relative font-mono text-sm leading-relaxed my-4 overflow-x-auto rounded-lg px-5 py-4 tab-2 whitespace-pre shadow-sm;
+    @apply bg-neutral-100 text-neutral-900;
+    @apply dark:bg-neutral-800 dark:text-neutral-200;
+    word-wrap: normal;
+  }
+
+  /*语言标签*/
+  .tiptap-editor .ProseMirror pre[data-language]::before {
+    content: attr(data-language);
+    @apply absolute top-2 right-3 text-xs uppercase tracking-wider pointer-events-none font-sans;
+    @apply text-neutral-400;
+  }
+
+  /*复制按钮*/
+  .tiptap-editor .ProseMirror pre .copy-button {
+    @apply absolute top-2 right-3 hidden items-center gap-1 text-xs transition-colors font-sans rounded-sm border border-solid;
+    @apply border-neutral-200 bg-white text-neutral-500;
+    @apply dark:border-neutral-600 bg-neutral-700 text-neutral-300;
+    padding: 2px 6px;
+  }
+
+  .tiptap-editor .ProseMirror pre:hover .copy-button {
+    @apply flex;
+  }
+
+  .tiptap-editor .ProseMirror pre .copy-button:hover {
+    @apply bg-neutral-100 text-neutral-900;
+    @apply dark:bg-neutral-600 text-white;
+  }
+
+  /*行号*/
+  .tiptap-editor .ProseMirror pre[data-line-numbers] {
+    @apply pl-10;
+    counter-reset: line;
+  }
+
+  .tiptap-editor .ProseMirror pre[data-line-numbers] code > .line::before {
+    counter-increment: line;
+    content: counter(line);
+    @apply absolute text-right text-xs left-3 w-6 select-none;
+    @apply text-neutral-400;
+  }
+
+  /* =======折叠======= */
+  .tiptap-editor .ProseMirror pre.code-block-content__folded {
+    @apply h-0 overflow-hidden px-0 py-0;
+  }
+}

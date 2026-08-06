@@ -8,12 +8,22 @@
 // 2. comment mark
 
 import { Editor, wrappingInputRule } from '@tiptap/core'
+import { Markdown } from '@tiptap/markdown'
 import { initKit } from './kit'
 import './style/notion/styles.css'
 import 'katex/dist/katex.css'
+import { CodeBlockExtended } from './component/code/codeBlock'
+import { SkipBlockOnArrow } from './extension/SkipBlock'
+import 'jsx-dom-runtime'
+import 'highlight.js/styles/github.css'
 
 const editor = new Editor({
   extensions: [
+    CodeBlockExtended,
+    SkipBlockOnArrow.configure({
+      skipTypes: ['codeBlock'],
+    }),
+    Markdown,
     initKit.configure({
       taskItem: {
         nested: true,

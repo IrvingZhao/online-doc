@@ -17,6 +17,7 @@
     "@tiptap/extension-bullet-list": "catalog:",
     "@tiptap/extension-code": "catalog:",
     "@tiptap/extension-code-block": "catalog:",
+    "@tiptap/extension-code-block-lowlight": "catalog:",
     "@tiptap/extension-details": "catalog:",
     "@tiptap/extension-document": "catalog:",
     "@tiptap/extension-emoji": "catalog:",
@@ -41,9 +42,13 @@
     "@tiptap/extension-text-style": "catalog:",
     "@tiptap/extension-underline": "catalog:",
     "@tiptap/extensions": "catalog:",
+    "@tiptap/markdown": "catalog:",
     "@tiptap/pm": "catalog:",
     "@tiptap/suggestion": "catalog:",
-    "katex": "^0.18.1"
+    "highlight.js": "^11.11.1",
+    "jsx-dom-runtime": "^0.81.0",
+    "katex": "^0.18.1",
+    "lowlight": "^3.3.0"
   },
   "private": true,
   "devDependencies": {
