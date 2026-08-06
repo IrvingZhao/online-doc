@@ -1,7 +1,5 @@
-// CodeBlockExtension.ts
 import { CodeBlockLowlight, CodeBlockLowlightOptions } from '@tiptap/extension-code-block-lowlight'
 import { NodeViewRendererProps, NodeViewRenderer, Editor, CommandProps } from '@tiptap/core'
-import { createLowlightWithAll } from './highlight'
 
 // 定义节点属性
 export interface CodeBlockAttrs {
@@ -43,7 +41,6 @@ export const CodeBlockExtended = CodeBlockLowlight.extend<CodeBlockExtendedOptio
       defaultLanguage: 'plaintext',
       defaultWordWrap: false,
       toolbarRenderer: undefined,
-      lowlight: createLowlightWithAll(),
     }
   },
 
@@ -164,22 +161,9 @@ export const CodeBlockExtended = CodeBlockLowlight.extend<CodeBlockExtendedOptio
     const { toolbarRenderer } = this.options
 
     return (props: NodeViewRendererProps) => {
-      const { getPos } = props
       const { folded, wordWrap, language } = props.node.attrs
 
-      const toggleFoldHandle = () => {
-        const pos = getPos()
-        props.editor.commands.toggleCodeBlockFolded(pos)
-      }
-
-      const $toolbarContainer = (
-        <div class={'code-block-toolbar'} data={{ language }} contentEditable={'false'}>
-          <span>
-            {language} - {String(wordWrap)} - {String(folded)}
-          </span>
-          <button onClick={toggleFoldHandle}>toggle</button>
-        </div>
-      ) as HTMLElement
+      const $toolbarContainer = (<div class={'code-block-toolbar'} data={{ language }} contentEditable={'false'}></div>) as HTMLElement
 
       const $contentDOM = (
         <pre

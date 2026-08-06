@@ -11,7 +11,8 @@
     "jsx": "react-jsx",
     "jsxImportSource": "@/utils",
     "paths": {
-      "@/*": ["src/*"]
+      "@/utils/jsx-dev-runtime": ["src/utils/jsx-dev-runtime.ts"],
+      "@/utils/jsx-runtime": ["src/utils/jsx-runtime.ts"],
     }
   },
   "include": ["vite.config.mts","src/**/*.ts","src/**/*.tsx"],

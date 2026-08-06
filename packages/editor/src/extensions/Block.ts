@@ -13,17 +13,8 @@ import CodeBlock from '@tiptap/extension-code-block'
 import type { ExtensionsMap } from './types'
 
 export interface BlockOptions extends ExtensionsMap {
-  heading: typeof Heading
-  blockquote: typeof Blockquote
-  listKit: typeof ListKit
-  horizontalRule: typeof HorizontalRule
   hardBreak: typeof HardBreak
-  image: typeof Image
-  detail: typeof Details
-  detailSummary: typeof DetailsSummary
-  detailContent: typeof DetailsContent
   emoji: typeof Emoji
-  math: typeof Mathematics
   mention: typeof Mention
   table: typeof TableKit
   codeBlock: typeof CodeBlock

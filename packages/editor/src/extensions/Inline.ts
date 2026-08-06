@@ -11,15 +11,6 @@ import Code from '@tiptap/extension-code'
 import type { ExtensionsMap } from './types'
 
 export interface InlineOptions extends ExtensionsMap {
-  bold: typeof Bold
-  italic: typeof Italic
-  strike: typeof Strike
-  underline: typeof Underline
-  subscript: typeof Subscript
-  superscript: typeof Superscript
-  link: typeof Link
-  highlight: typeof Highlight
-  textStyle: typeof TextStyleKit
   code: typeof Code
 }
 

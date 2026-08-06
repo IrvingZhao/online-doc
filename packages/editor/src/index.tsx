@@ -9,17 +9,42 @@
 
 import { Editor, wrappingInputRule } from '@tiptap/core'
 import { Markdown } from '@tiptap/markdown'
+import { all, createLowlight } from 'lowlight'
 import { initKit } from './kit'
 import './style/notion/styles.css'
 import 'katex/dist/katex.css'
-import { CodeBlockExtended } from './component/code/codeBlock'
+import { CodeKit } from './component/code'
 import { SkipBlockOnArrow } from './extension/SkipBlock'
 import 'jsx-dom-runtime'
 import 'highlight.js/styles/github.css'
 
+export function createLowlightWithAll() {
+  return createLowlight(all)
+}
+
 const editor = new Editor({
   extensions: [
-    CodeBlockExtended,
+    CodeKit.configure({
+      lowlight: createLowlightWithAll(),
+      toolbarRenderer: (props) => {
+        const { getPos } = props
+        const { folded, wordWrap, language } = props.node.attrs
+        const toggleFoldHandle = () => {
+          const pos = getPos()
+          props.editor.commands.toggleCodeBlockFolded(pos)
+        }
+        return {
+          dom: (
+            <>
+              <span>
+                {language} - {String(wordWrap)} - {String(folded)}
+              </span>
+              <button onClick={toggleFoldHandle}>toggle</button>
+            </>
+          ) as HTMLElement,
+        }
+      },
+    }),
     SkipBlockOnArrow.configure({
       skipTypes: ['codeBlock'],
     }),

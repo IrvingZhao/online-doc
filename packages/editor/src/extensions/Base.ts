@@ -5,9 +5,6 @@ import Text from '@tiptap/extension-text'
 import type { ExtensionsMap } from './types'
 
 export interface BaseOption extends ExtensionsMap {
-  document: typeof Document
-  paragraph: typeof Paragraph
-  text: typeof Text
   undoRedo: typeof UndoRedo
   dropCursor: typeof Dropcursor
   gapCursor: typeof Gapcursor
