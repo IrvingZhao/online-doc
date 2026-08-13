@@ -17,7 +17,6 @@ export interface BlockOptions extends ExtensionsMap {
   emoji: typeof Emoji
   mention: typeof Mention
   table: typeof TableKit
-  codeBlock: typeof CodeBlock
 }
 
 // TODO mention 调整位置，应该算 inline，emoji 也应该算 inline

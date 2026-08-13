@@ -1,17 +1,16 @@
 import { Extension, ExtensionConfig, Extensions, Mark, MarkConfig, Node, NodeConfig } from '@tiptap/core'
 import { BaseOption, buildBaseExtensionMap } from './Base'
 import { BlockOptions, buildBlockExtensionsMap } from './Block'
-import { InlineOptions, buildInlineExtensionMap } from './Inline'
 import { ExtensionOptions, ExtensionOptionItem, ExtensionsMap } from './types'
 
-export interface InitOption extends ExtensionOptions<BaseOption & BlockOptions & InlineOptions> {}
+export interface InitOption extends ExtensionOptions<BaseOption & BlockOptions> {}
 
 export const initKit = Extension.create<InitOption>({
   name: 'init-kit',
   addExtensions(): Extensions {
     const keySet: Set<keyof InitOption> = new Set()
 
-    const extensionMap = [buildBaseExtensionMap(), buildBlockExtensionsMap(), buildInlineExtensionMap()]
+    const extensionMap = [buildBaseExtensionMap(), buildBlockExtensionsMap()]
     return extensionMap
       .map((item) => {
         return Object.entries(item) as [keyof InitOption, ExtensionsMap[keyof InitOption]][]

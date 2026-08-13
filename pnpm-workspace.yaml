@@ -16,6 +16,7 @@ overrides:
   '@electron-plugin/plugins': link:../electron-plugin/packages/plugins/dist
   'katex': "0.18.1"
 catalog:
+  "@tiptap/y-tiptap": "3.0.8"
   "@tiptap/core": "3.29.1"
   "@tiptap/ai-toolkit": "3.29.1"
   "@tiptap/extension-audio": "3.29.1"

@@ -10,6 +10,9 @@
     "type": "git",
     "url": "git@codeup.aliyun.com:610b83461529b64c1972795d/beem/online-doc.git"
   },
+  "optionalDependencies": {
+    "y-prosemirror": "^1.3.7"
+  },
   "dependencies": {
     "@tiptap/core": "catalog:",
     "@tiptap/extension-blockquote": "catalog:",
@@ -52,9 +55,14 @@
   },
   "private": true,
   "devDependencies": {
+    "@hocuspocus/provider": "^4.6.0",
     "@tailwindcss/vite": "^4.3.3",
+    "@tiptap/extension-collaboration": "catalog:",
+    "@tiptap/extension-collaboration-caret": "catalog:",
+    "@tiptap/y-tiptap": "catalog:",
     "sass": "^1.102.0",
     "tailwindcss": "^4.3.3",
-    "vite": "^8.1.4"
+    "vite": "^8.1.4",
+    "yjs": "^13.6.31"
   }
 }
