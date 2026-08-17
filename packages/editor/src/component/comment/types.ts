@@ -1,31 +1,35 @@
 import { EditorState } from '@tiptap/pm/state'
 
-export declare type yRelativePosition = unknown
+export interface CommentPosition {
+  begin: number
+  end: number
+}
 
 export interface CommentContent {}
 
+export interface CommentStatus {}
+
 export interface CommentData {
   id: string
-  begin: number
-  end: number
-  content?: CommentContent
+  position: CommentPosition
+  content: CommentContent
+  status: CommentStatus
 }
 
-export interface ICommentStorage {
-  get(id: string, state: EditorState): CommentData | undefined
-  set(id: string, data: CommentData, state: EditorState): void
-  delete(id: string): void
-  forEach(state: EditorState, callback: (data: CommentData) => void): void
-  observe: (callback: () => void) => void
-  unobserve(callback: () => void): void
+export interface CommentExtensionOption {
+  provider?: any
+  classPrefix?: string
 }
 
-export interface CommentOption {
-  storage: ICommentStorage
+export interface CommentManager {
+  add(data: CommentData, state: EditorState): void
+  updateContent(id: string, content: CommentContent): boolean
+  updateStatus(id: string, status: CommentStatus): boolean
+  updatePosition(id: string, position: CommentPosition): boolean
+  remove(id: string, delRemote?: boolean): boolean
+  clone(state: EditorState): Map<string, CommentData>
 }
 
-// 添加一个 position 转换器
-// absolute to relative  传入number 返回 any
-// relative to absolute  传入 any 返回 number
-
-// position 转换器 可选，存在 则 使用转换器 后 保存
+export interface CommentExtensionStorage {
+  manager: CommentManager
+}

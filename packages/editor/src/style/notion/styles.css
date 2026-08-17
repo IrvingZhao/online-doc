@@ -11,6 +11,7 @@
 @import "blockKit.css";
 @import "textMarkKit.css";
 @import "listKit.css";
+@import "carect.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

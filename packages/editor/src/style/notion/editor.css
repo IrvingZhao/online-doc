@@ -36,4 +36,8 @@
   .tiptap-editor .ProseMirror > p:only-child:empty::after {
     content: '\00a0';
   }
+
+  .comment-mark{
+    @apply bg-amber-200;
+  }
 }

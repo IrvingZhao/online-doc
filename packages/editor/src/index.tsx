@@ -5,13 +5,12 @@
 
 // 新增
 // 1. mention 组件 打开的面板 需要根据 在不同的位置 有 不同的扩展（通知 和 添加任务）
-// 2. comment mark
+// 2. comment1 mark
 
 import { Editor, wrappingInputRule } from '@tiptap/core'
 import { Collaboration, CollaborationMappablePosition } from '@tiptap/extension-collaboration'
 import { CollaborationCaret } from '@tiptap/extension-collaboration-caret'
 import { HocuspocusProvider } from '@hocuspocus/provider'
-import { absolutePositionToRelativePosition, relativePositionToAbsolutePosition, ySyncPluginKey } from '@tiptap/y-tiptap'
 import * as Y from 'yjs'
 import { Markdown } from '@tiptap/markdown'
 import { all, createLowlight } from 'lowlight'
@@ -22,8 +21,6 @@ import 'katex/dist/katex.css'
 import { CodeKit } from './component/code'
 import { SkipBlockOnArrow } from './extension/SkipBlock'
 import { Comment } from './component/comment'
-import { CollabStorage } from './component/comment/CollabStorage'
-import { ICommentStorage, CommentData } from './component/comment/types'
 import 'jsx-dom-runtime'
 import 'highlight.js/styles/github.css'
 
@@ -31,50 +28,50 @@ export function createLowlightWithAll() {
   return createLowlight(all)
 }
 
-class MapStorage implements ICommentStorage {
-  private map: Map<string, CommentData> = new Map()
-
-  private callbacks: any[] = []
-
-  private notify() {
-    setTimeout(() => {
-      this.callbacks.forEach((callback) => {
-        callback()
-      })
-    }, 10)
-  }
-
-  observe(callback: () => void): void {
-    this.callbacks.push(callback)
-  }
-
-  delete(id: string): void {
-    this.map.delete(id)
-    this.notify()
-  }
-
-  forEach(state: EditorState, callback: (data: CommentData) => void): void {
-    this.map.forEach((value) => {
-      return callback(value)
-    })
-  }
-
-  get(id: string): CommentData | undefined {
-    return this.map.get(id)
-  }
-
-  set(id: string, data: CommentData): void {
-    this.map.set(id, data)
-    this.notify()
-  }
-
-  unobserve(callback: () => void): void {
-    const delIndex = this.callbacks.findIndex((item) => item === callback)
-    this.callbacks.splice(delIndex, 1)
-  }
-}
-
-const storage = new MapStorage()
+// class MapStorage implements ICommentStorage {
+//   private map: Map<string, CommentData> = new Map()
+//
+//   private callbacks: any[] = []
+//
+//   private notify() {
+//     setTimeout(() => {
+//       this.callbacks.forEach((callback) => {
+//         callback()
+//       })
+//     }, 10)
+//   }
+//
+//   observe(callback: () => void): void {
+//     this.callbacks.push(callback)
+//   }
+//
+//   delete(id: string): void {
+//     this.map.delete(id)
+//     this.notify()
+//   }
+//
+//   forEach(state: EditorState, callback: (data: CommentData) => void): void {
+//     this.map.forEach((value) => {
+//       return callback(value)
+//     })
+//   }
+//
+//   get(id: string): CommentData | undefined {
+//     return this.map.get(id)
+//   }
+//
+//   set(id: string, data: CommentData): void {
+//     this.map.set(id, data)
+//     this.notify()
+//   }
+//
+//   unobserve(callback: () => void): void {
+//     const delIndex = this.callbacks.findIndex((item) => item === callback)
+//     this.callbacks.splice(delIndex, 1)
+//   }
+// }
+//
+// const storage = new MapStorage()
 
 const ydoc = new Y.Doc()
 const provider = new HocuspocusProvider({
@@ -96,8 +93,6 @@ function randomColor(seed: any) {
 const userName = `User-${Math.floor(Math.random() * 1000)}`
 const userColor = randomColor(userName)
 
-const collabStorage = new CollabStorage(provider, 'comment')
-
 const editor = new Editor({
   extensions: [
     Collaboration.configure({
@@ -113,7 +108,9 @@ const editor = new Editor({
         color: userColor,
       },
     }),
-    Comment.configure({ storage: collabStorage }),
+    Comment.configure({
+      provider,
+    }),
     CodeKit.configure({
       lowlight: createLowlightWithAll(),
       toolbarRenderer: (props) => {
@@ -165,3 +162,13 @@ const editor = new Editor({
 })
 
 editor.mount(document.getElementById('app')!)
+
+console.info('editor is ===== ', editor)
+
+function sendComment() {
+  setTimeout(() => {
+    editor.commands.addComment('notify', { test: '123' })
+  }, 20000)
+}
+
+console.info('send =====', sendComment)

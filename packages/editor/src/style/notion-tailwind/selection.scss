@@ -50,29 +50,4 @@
     @apply bg-blue-950;
   }
 
-  // ===== 协作光标 =====
-  .tiptap-editor .ProseMirror .collaboration-cursor__caret {
-    @apply relative pointer-events-none;
-    margin-left: -1px;
-    margin-right: -1px;
-    border-left: 1px solid theme('colors.blue.500');
-    border-right: 1px solid theme('colors.blue.500');
-    word-break: normal;
-  }
-
-  .tiptap-editor .ProseMirror .collaboration-cursor__label {
-    @apply absolute top-0 left-0 text-xs font-medium text-white;
-    transform: translateY(-100%);
-    background-color: theme('colors.blue.500');
-    padding: 1px 4px;
-    border-radius: theme('borderRadius.sm');
-    white-space: nowrap;
-    user-select: none;
-  }
-
-  // ===== 可交互元素 focus =====
-  .tiptap-editor .ProseMirror a:focus-visible,
-  .tiptap-editor .ProseMirror button:focus-visible {
-    @apply outline-2 outline-blue-500 outline-offset-2 rounded-sm;
-  }
 }
