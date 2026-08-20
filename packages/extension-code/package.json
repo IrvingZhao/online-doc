@@ -1,0 +1,28 @@
+{
+  "name": "@online-doc/extension-code",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "rimraf dist && rolldown -c"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@codeup.aliyun.com:610b83461529b64c1972795d/beem/online-doc.git"
+  },
+  "dependencies": {
+    "@online-doc/utils": "workspace:~",
+    "@online-doc/extension-skipblock": "workspace:~",
+    "@tiptap/core": "catalog:",
+    "@tiptap/extension-code": "catalog:",
+    "@tiptap/extension-code-block-lowlight": "catalog:"
+  },
+  "devDependencies": {
+    "@hocuspocus/provider": "^4.6.0",
+    "yjs": "^13.6.31"
+  },
+  "publishConfig": {
+    "directory": "dist",
+    "linkDirectory": true
+  }
+}

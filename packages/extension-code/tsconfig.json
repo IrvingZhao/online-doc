@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": [
+      "esnext",
+      "scripthost",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": ["node","@online-doc/utils","@online-doc/extension-skipblock"],
+    "jsx": "react-jsx",
+    "jsxImportSource": "@online-doc/utils"
+  },
+  "include": ["rolldown.config.ts","src/**/*.ts","src/**/*.tsx"],
+  "exclude": [
+    "node_modules",
+  ]
+}

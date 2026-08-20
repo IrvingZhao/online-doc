@@ -3,6 +3,7 @@ x-version: &TIPTAP "3.29.1"
 packages:
   - packages/server
   - packages/editor
+  - packages/extension-code
   - packages/extension-comment
   - packages/extension-markdown-stream-writer
   - packages/extension-skipblock
