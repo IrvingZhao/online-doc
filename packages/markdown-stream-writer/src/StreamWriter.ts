@@ -1,21 +1,8 @@
-//
-
-// 追加上下文
-// 开始位置
-// editor
-
-// 同时有多个
-// dispatch tr 的时候，调用 updatePosition 根据 tr mapping 或者 根据相对地址 计算
-
 import { Editor, EditorEvents } from '@tiptap/core'
 import { MarkdownManager } from '@tiptap/markdown'
 import { absolutePositionToRelativePosition, relativePositionToAbsolutePosition, ySyncPluginKey } from '@tiptap/y-tiptap'
 
 export class StreamWriter implements UnderlyingSink<string> {
-  // writeDate
-  // markdown
-  // 使用 latex 解析token，然后按照 段落 进行 处理
-
   constructor(
     range: { start: number; end: number },
     private readonly editor: Editor,
@@ -32,7 +19,6 @@ export class StreamWriter implements UnderlyingSink<string> {
       this.#relativePositionStart = absolutePositionToRelativePosition(this.#rangeStart, type, binding.mapping)
       this.#relativePositionEnd = absolutePositionToRelativePosition(this.#rangeEnd, type, binding.mapping)
     }
-    // TODO 计算 relative
   }
 
   readonly #editorTransactionHandle = this.#editorTransaction.bind(this)
@@ -59,8 +45,6 @@ export class StreamWriter implements UnderlyingSink<string> {
 
   // 写入的内容
   #writeContent: string = ''
-
-  // latex 解析
 
   #dispatch() {
     if (this.#dispatching) {
@@ -122,7 +106,6 @@ export class StreamWriter implements UnderlyingSink<string> {
       this.editor.view.dispatch(tr)
     } catch (e) {
       console.info('resolve error ===== ', e)
-      // this.#dispatching = false
     }
   }
 
@@ -153,6 +136,9 @@ export class StreamWriter implements UnderlyingSink<string> {
   }
 
   write(chunk: string) {
+    if (!chunk && chunk.length === 0) {
+      return
+    }
     this.#writeContent += chunk
     this.#hasMoreContent = true
     this.#dispatch()

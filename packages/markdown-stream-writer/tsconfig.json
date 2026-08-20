@@ -7,9 +7,9 @@
       "DOM",
       "DOM.Iterable"
     ],
-    "types": ["node"]
+    "types": ["node"],
   },
-  "include": ["src/**/*.ts","src/**/*.tsx"],
+  "include": ["rolldown.config.ts","src/**/*.ts","src/**/*.tsx"],
   "exclude": [
     "node_modules",
   ]

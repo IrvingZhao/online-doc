@@ -1,8 +1,5 @@
 import { Markdown, MarkdownExtensionOptions, MarkdownExtensionStorage } from '@tiptap/markdown'
-import { Extension } from '@tiptap/core'
 import { StreamWriter } from './StreamWriter'
-
-// appendMarkdown
 
 declare module '@tiptap/core' {
   interface Commands<ReturnType> {
