@@ -3,8 +3,8 @@ x-version: &TIPTAP "3.29.1"
 packages:
   - packages/server
   - packages/editor
-  - packages/markdown-stream-writer
-  - packages/comment
+  - packages/extension-markdown-stream-writer
+  - packages/extension-comment
 allowBuilds:
   '@parcel/watcher': true
   '@prisma/engines': true

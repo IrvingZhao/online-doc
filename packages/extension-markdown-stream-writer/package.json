@@ -1,5 +1,5 @@
 {
-  "name": "@online-doc/markdown-stream-writer",
+  "name": "@online-doc/extension-markdown-stream-writer",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
