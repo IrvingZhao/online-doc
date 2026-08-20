@@ -4,6 +4,7 @@ packages:
   - packages/server
   - packages/editor
   - packages/markdown-stream-writer
+  - packages/comment
 allowBuilds:
   '@parcel/watcher': true
   '@prisma/engines': true

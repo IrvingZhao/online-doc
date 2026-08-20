@@ -1,0 +1,27 @@
+{
+  "name": "@online-doc/comment",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "rimraf dist && rolldown -c"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@codeup.aliyun.com:610b83461529b64c1972795d/beem/online-doc.git"
+  },
+  "dependencies": {
+    "@tiptap/core": "catalog:",
+    "@tiptap/markdown": "catalog:",
+    "@tiptap/pm": "catalog:",
+    "@tiptap/y-tiptap": "catalog:"
+  },
+  "devDependencies": {
+    "@hocuspocus/provider": "^4.6.0",
+    "yjs": "^13.6.31"
+  },
+  "publishConfig": {
+    "directory": "dist",
+    "linkDirectory": true
+  }
+}
