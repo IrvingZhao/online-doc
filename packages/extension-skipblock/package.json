@@ -1,5 +1,5 @@
 {
-  "name": "@online-doc/extension-markdown-stream-writer",
+  "name": "@online-doc/extension-skipblock",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
