@@ -25,37 +25,6 @@ export const SkipBlockOnArrow = Extension.create<SkipBlockOnArrowOptions>({
   },
 
   addCommands() {
-    const findTargetSkipNode = (state: any) => {
-      const { $from } = state.selection
-      for (let d = $from.depth; d > 0; d -= 1) {
-        const node = $from.node(d)
-        if (this.options.skipTypes.includes(node.type.name)) {
-          return { node, depth: d }
-        }
-      }
-      return null
-    }
-
-    // index - 1
-    const getPrevNodeStart = ($pos: ResolvedPos, depth: number, index: number): number => {
-      const parent = $pos.node(depth - 1)
-      let start = $pos.start(depth - 1)
-      for (let i = 0; i < index; i += 1) {
-        start += parent.child(i).nodeSize
-      }
-      return start
-    }
-
-    // index
-    const getNextNodeStart = ($pos: ResolvedPos, depth: number, index: number): number => {
-      const parent = $pos.node(depth - 1)
-      let start = $pos.start(depth - 1)
-      for (let i = 0; i <= index; i += 1) {
-        start += parent.child(i).nodeSize
-      }
-      return start
-    }
-
     const getNodeStart = ($pos: ResolvedPos, depth: number, index: number): number => {
       const parent = $pos.node(depth - 1)
       let start = $pos.start(depth - 1)
@@ -99,10 +68,6 @@ export const SkipBlockOnArrow = Extension.create<SkipBlockOnArrowOptions>({
 
         const posResult = view.posAtCoords(coords)
         if (!posResult) return null
-
-        // 验证找到的位置是否在目标节点范围内
-        const resolvedPos = view.state.doc.resolve(posResult.pos)
-        const nodeAtPos = resolvedPos.nodeAfter
 
         // 确保位置在目标节点内
         if (posResult.pos >= targetNodePos && posResult.pos <= targetNodePos + targetNode.nodeSize) {

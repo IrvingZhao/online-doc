@@ -424,6 +424,16 @@ importers:
         version: 3.0.8(prosemirror-model@1.25.11)(prosemirror-state@1.4.4)(prosemirror-view@1.42.2)(y-protocols@1.0.7(yjs@13.6.31))(yjs@13.6.31)
     publishDirectory: dist
 
+  packages/extension-skipblock:
+    dependencies:
+      '@tiptap/core':
+        specifier: 'catalog:'
+        version: 3.29.1(@tiptap/pm@3.29.1)
+      '@tiptap/pm':
+        specifier: 'catalog:'
+        version: 3.29.1
+    publishDirectory: dist
+
   packages/server:
     dependencies:
       '@hocuspocus/extension-redis':
