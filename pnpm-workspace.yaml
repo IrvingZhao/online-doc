@@ -5,6 +5,7 @@ packages:
   - packages/editor
   - packages/extension-markdown-stream-writer
   - packages/extension-comment
+  - packages/utils
 allowBuilds:
   '@parcel/watcher': true
   '@prisma/engines': true

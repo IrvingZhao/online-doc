@@ -1,0 +1,17 @@
+{
+  "name": "@online-doc/utils",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "rimraf dist && rolldown -c"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@codeup.aliyun.com:610b83461529b64c1972795d/beem/online-doc.git"
+  },
+  "publishConfig": {
+    "directory": "dist",
+    "linkDirectory": true
+  }
+}
