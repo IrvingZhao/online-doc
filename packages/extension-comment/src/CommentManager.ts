@@ -22,7 +22,8 @@ export class CommentDataManager implements CommentManager {
   ) {
     this.#localMap = new Map<string, CommentData>()
     if (provider) {
-      this.#remoteMap = provider.document.getMap('Comment')
+      this.#doc = provider.document
+      this.#remoteMap = this.#doc.getMap('Comment')
       this.#remoteMap.observe(this.#yMapObserve.bind(this))
       provider.on('synced', () => {
         this.#canNotify = true
@@ -35,6 +36,8 @@ export class CommentDataManager implements CommentManager {
 
   #canNotify = false
 
+  readonly #doc?: Y.Doc
+
   readonly #remoteMap?: Y.Map<RemoteCommentData>
 
   readonly #localMap: Map<string, CommentData> = new Map<string, CommentData>()
@@ -42,6 +45,9 @@ export class CommentDataManager implements CommentManager {
   #yMapObserve(event: Y.YMapEvent<RemoteCommentData>) {
     // 同步云端内容
     let needNotify = false
+    if (!event.transaction.origin) {
+      return
+    }
     event.changes.keys.forEach((action, key) => {
       if (action.action === 'delete') {
         this.#localMap.delete(key)
@@ -85,10 +91,12 @@ export class CommentDataManager implements CommentManager {
     if (!remoteData) {
       return
     }
+    // this.#doc?.transact(() => {
     if (remoteData[property as keyof RemoteCommentData]) {
       Object.assign(remoteData[property as keyof RemoteCommentData], data[property])
       this.#remoteMap!.set(remoteData.id, remoteData)
     }
+    // }, 'Origin')
   }
 
   #syncLocalToRemote(data: CommentData, state?: EditorState) {
@@ -111,7 +119,9 @@ export class CommentDataManager implements CommentManager {
         end,
       },
     }
-    this.#remoteMap.set(data.id, remoteData)
+    // this.#doc?.transact(() => {
+    this.#remoteMap?.set(data.id, remoteData)
+    // }, 'Origin')
   }
 
   #syncRemoteToLocal(state: EditorState) {
@@ -137,6 +147,7 @@ export class CommentDataManager implements CommentManager {
   add(data: CommentData, state: EditorState): void {
     // 添加到本地,然后同步到云端
     this.#localMap.set(data.id, data)
+    this.#notify(data.id)
     this.#syncLocalToRemote(data, state)
   }
 
