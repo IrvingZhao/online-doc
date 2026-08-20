@@ -1,8 +1,6 @@
 import { HocuspocusProvider } from '@hocuspocus/provider'
 import { Editor } from '@tiptap/core'
-import { EditorState, PluginKey, Transaction } from '@tiptap/pm/state'
-import { Node } from '@tiptap/pm/model'
-import { DecorationSet } from '@tiptap/pm/view'
+import { EditorState, PluginKey } from '@tiptap/pm/state'
 import * as Y from 'yjs'
 import { absolutePositionToRelativePosition, relativePositionToAbsolutePosition, ySyncPluginKey } from '@tiptap/y-tiptap'
 import { CommentContent, CommentData, CommentManager, CommentPosition, CommentStatus } from './types'
@@ -127,7 +125,6 @@ export class CommentDataManager implements CommentManager {
       }
       const begin = relativePositionToAbsolutePosition(yState.doc, yState.type, value.position.begin, yState.binding.mapping)
       const end = relativePositionToAbsolutePosition(yState.doc, yState.type, value.position.end, yState.binding.mapping)
-      console.info('add local map ==== ', value.id, begin, end)
       this.#localMap.set(value.id, {
         id: value.id,
         position: { begin: begin ?? 0, end: end ?? 0 },
@@ -169,6 +166,10 @@ export class CommentDataManager implements CommentManager {
     }
     Object.assign(localData.content, content)
     this.#syncPropToRemote(localData, 'content')
+    this.editor.emit('comment:change', {
+      id: localData.id,
+      content: localData.content,
+    })
     return true
   }
 
@@ -179,6 +180,10 @@ export class CommentDataManager implements CommentManager {
       return false
     }
     Object.assign(localData.position, position)
+    this.editor.emit('comment:move', {
+      id: localData.id,
+      position: localData.position,
+    })
     return true
   }
 
@@ -192,63 +197,4 @@ export class CommentDataManager implements CommentManager {
     this.#notify(id)
     return true
   }
-
-  // #computedRange(oldDoc: Node, newDoc: Node): { from: number; to: number } | undefined {
-  //   const start = newDoc.content.findDiffStart(oldDoc.content)
-  //   const end = newDoc.content.findDiffEnd(oldDoc.content)
-  //   if (typeof start !== 'number' || !end) {
-  //     return undefined
-  //   }
-  //   return {
-  //     from: start,
-  //     to: end.a,
-  //   }
-  // }
-
-  // !!transaction.getMeta(ySyncPluginKey)
-
-  // // 一个 计算 Decoration的
-  // updateDecorationPosition(decorationSet: DecorationSet, tr: Transaction, state: EditorState): DecorationSet {
-  //   // 1. 计算变动范围
-  //   // 2. 找到变动范围的 Decoration
-  //   // 3. 获取新的坐标
-  //   // 3.1 如果tr是本地的，用 tr.mapping.map 获取新的位置
-  //   // 3.2 如果tr是远端的，用decoration.spec.id 在 remoteMap中获取 相对位置计算出绝对位置
-  //   // 4. 检查新的位置，如果 开始 = 结束，删除Decoration，如果开始 或 结束 有变动，移除Decoration，创建新的写入进去
-  //
-  //   // 获取变动范围
-  //   // 云端的
-  //   // 本地的
-  //   const changeRange = this.#computedRange(tr.before, tr.doc)
-  //   if (!changeRange) {
-  //     return decorationSet
-  //   }
-  //   const needCheck = decorationSet.find(changeRange.from, changeRange.to)
-  //   const yState = ySyncPluginKey.getState(state)
-  //   // // 计算相对路径
-  //   // 需要重建的 Decoration
-  //   needCheck.filter((item) => {
-  //     let newBegin = item.from
-  //     let newEnd = item.to
-  //     if (tr.getMeta(ySyncPluginKey) && yState && this.#remoteMap) {
-  //       const remoteData = this.#remoteMap.get(item.spec.id)
-  //       // // 走云端
-  //       //   const begin = relativePositionToAbsolutePosition(yState.doc, yState.type, value.position.begin, yState.binding.mapping)
-  //       //   const end = relativePositionToAbsolutePosition(yState.doc, yState.type, value.position.end, yState.binding.mapping)
-  //     } else {
-  //       newBegin = tr.mapping.map(item.from)
-  //       newEnd = tr.mapping.map(item.to)
-  //     }
-  //     // 删除重建
-  //     // 只删除
-  //     // 新增的
-  //     // 开始 和 结束位置不一样的
-  //     // 根据tr 获取
-  //     // 根据 ySyncPlugin 获取
-  //   })
-  //   // const yState = ySyncPluginKey.getState(state)
-  //   // // 获取
-  //   // const begin = absolutePositionToRelativePosition(data.position.begin, yState.type, yState.binding.mapping)
-  //   // const end = absolutePositionToRelativePosition(data.position.end, yState.type, yState.binding.mapping)
-  // }
 }

@@ -23,10 +23,7 @@ declare module '@tiptap/core' {
   interface EditorEvents {
     // comment 的 事件
     'comment:click': { commentId?: string }
-    // TODO comment change 位置 和 数据变动，包含 id 、position、content
-    // TODO 位置变动事件
     'comment:move': Pick<CommentData, 'id' | 'position'>[]
-    // TODO 数据变动
     'comment:change': Pick<CommentData, 'id' | 'content'>[]
   }
 }
@@ -96,7 +93,6 @@ export const Comment = Extension.create<CommentExtensionOption, CommentExtension
     const { provider } = this.options
     this.storage.manager = new CommentDataManager(this.editor, COMMENT_PLUGIN_KEY, provider)
     this.editor.comment = this.storage.manager
-    console.info('manager is ==== ', this.storage.manager)
   },
   addProseMirrorPlugins() {
     const { classPrefix } = this.options
@@ -152,7 +148,6 @@ export const Comment = Extension.create<CommentExtensionOption, CommentExtension
         },
         state: {
           init() {
-            console.info('state init ===============')
             return DecorationSet.empty
           },
           apply(tr, decorationSet, _, newState) {
@@ -165,10 +160,6 @@ export const Comment = Extension.create<CommentExtensionOption, CommentExtension
                 manager.remove(spec.id, !tr.getMeta(ySyncPluginKey))
               },
             })
-
-            // console.info('change range ===== ', tr.changedRange())
-            // console.info(tr.doc.content.findDiffStart(tr.before.content))
-            // console.info(tr.doc.content.findDiffEnd(tr.before.content))
 
             // 数据集
             const allDataMap = manager.clone(newState)
