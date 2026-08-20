@@ -241,6 +241,18 @@ importers:
 
   packages/editor:
     dependencies:
+      '@online-doc/extension-code':
+        specifier: workspace:~
+        version: link:../extension-code/dist
+      '@online-doc/extension-comment':
+        specifier: workspace:~
+        version: link:../extension-comment/dist
+      '@online-doc/extension-markdown-stream-writer':
+        specifier: workspace:~
+        version: link:../extension-markdown-stream-writer/dist
+      '@online-doc/extension-skipblock':
+        specifier: workspace:~
+        version: link:../extension-skipblock/dist
       '@tiptap/core':
         specifier: 'catalog:'
         version: 3.29.1(@tiptap/pm@3.29.1)

@@ -48,6 +48,9 @@
 // Bubble Menu：选中文字后弹出悬浮工具栏，常用于行内格式化
 
 import { Extension } from '@tiptap/core'
+import { HardBreak } from '@tiptap/extension-hard-break'
+import { TableKit } from '@tiptap/extension-table'
+
 import { BaseKit, BaseKitOption } from './BaseKit'
 import { BlockKit, BlockKitOption } from './BlockKit'
 import { TextMarkKit, TextMarkKitOption } from './TextMarkKit'
@@ -72,6 +75,8 @@ export const initKit = Extension.create<InitKitOption>({
       TextMarkKit.configure(this.options),
       TextStyleKit.configure(this.options),
       ListKit.configure(this.options),
+      HardBreak,
+      TableKit,
     ]
   },
 })
