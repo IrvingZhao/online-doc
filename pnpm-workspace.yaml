@@ -8,6 +8,7 @@ packages:
   - packages/extension-markdown-stream-writer
   - packages/extension-skipblock
   - packages/utils
+  - packages/x6-plugin-collaboration
 allowBuilds:
   '@parcel/watcher': true
   '@prisma/engines': true
