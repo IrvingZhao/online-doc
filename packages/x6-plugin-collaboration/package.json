@@ -12,7 +12,8 @@
   },
   "devDependencies": {
     "@hocuspocus/provider": "^4.6.0",
-    "@antv/x6": "^3.1.8"
+    "@antv/x6": "^3.1.8",
+    "yjs": "^13.6.31"
   },
   "publishConfig": {
     "directory": "dist",
