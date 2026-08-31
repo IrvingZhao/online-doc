@@ -1,16 +1,36 @@
-import { CellProperties, Graph, GraphPlugin, CellBaseEventArgs, NodeViewPositionEventArgs } from '@antv/x6'
+import { Graph, GraphPlugin, CellBaseEventArgs, CellProperties } from '@antv/x6'
 import { HocuspocusProvider } from '@hocuspocus/provider'
 import * as Y from 'yjs'
-import { UndoManager } from 'yjs'
 import { debounceByGroup, yMapToCell, cellToYMap } from './utils'
+
+declare module '@antv/x6' {
+  interface CellMutateOptions {
+    fromRemote?: boolean
+  }
+  interface CellSetOptions {
+    fromRemote?: boolean
+  }
+}
+
+export interface CollaborationOption {
+  ignoreProperty?: (keyof CellProperties)[]
+}
 
 export class CollaborationPlugin implements GraphPlugin {
   constructor(
     private provider: HocuspocusProvider,
     private documentId: string,
-  ) {}
+    options: CollaborationOption,
+  ) {
+    this.#options = { ignoreProperty: [], ...options }
+    this.#ignorePropertySet = new Set<keyof CellProperties>(this.#options.ignoreProperty)
+  }
 
   public static ORIGIN = Symbol('COLLABORATION_PLUGIN')
+
+  #options: Required<CollaborationOption>
+
+  #ignorePropertySet: Set<keyof CellProperties>
 
   #syncChangeEvent({ key, current, cell }: CellBaseEventArgs['change:*']) {
     const cellMap = this.#remoteCellMap!.get(cell.id)
@@ -32,31 +52,21 @@ export class CollaborationPlugin implements GraphPlugin {
     }, CollaborationPlugin.ORIGIN)
   }.bind(this)
 
-  // TODO 这些属性 也需要处理
-  // TODO node:resized size
-  // TODO node:rotated angle
-  // TODO node:moved、edge:moved position
   #cellChangeHandle = debounceByGroup(
     function cellChange(this: CollaborationPlugin, event: CellBaseEventArgs['change:*']) {
-      if (event.key === 'position') {
-        // TODO 调整为 用 awareness 同步
-        // this.#syncChangeEvent(event)
-      } else {
-        console.info('cell change ======= ', event.key)
-        this.provider.document.transact(() => {
-          this.#syncChangeEvent(event)
-        }, CollaborationPlugin.ORIGIN)
+      if (event.options.fromRemote) {
+        return
       }
+      if (this.#ignorePropertySet.has(event.key)) {
+        return
+      }
+      this.provider.document.transact(() => {
+        this.#syncChangeEvent(event)
+      }, CollaborationPlugin.ORIGIN)
     }.bind(this),
     (data) => `${data.cell.id}_${data.key}` as string,
     100,
   )
-
-  #cellMovedHandle = function cellMoved(this: CollaborationPlugin, event: NodeViewPositionEventArgs<any>) {
-    this.provider.document.transact(() => {
-      this.#syncChangeEvent({ key: 'position', cell: event.cell, current: event.cell.position(), options: {}, previous: {} })
-    }, CollaborationPlugin.ORIGIN)
-  }.bind(this)
 
   #yMapObserveHandle = function yMapObserve(this: CollaborationPlugin, events: Y.YEvent<Y.Map<any>>[], tr: Y.Transaction) {
     // 只忽略 当前 plugin 发起的 tr
@@ -80,7 +90,7 @@ export class CollaborationPlugin implements GraphPlugin {
           prev[key] = target.get(key)
           return prev
         }, {} as any)
-        cell.setProp(props)
+        cell.setProp(props, { fromRemote: true })
       }
     })
   }.bind(this)
@@ -88,8 +98,6 @@ export class CollaborationPlugin implements GraphPlugin {
   #graph?: Graph
 
   #remoteCellMap?: Y.Map<Y.Map<any>>
-
-  #undoManager?: UndoManager
 
   readonly name = 'YjsCollaboration'
 
@@ -126,7 +134,6 @@ export class CollaborationPlugin implements GraphPlugin {
     graph.on('cell:removed', this.#cellRemoveHandle)
     graph.on('cell:added', this.#cellAddHandle)
     graph.on('cell:change:*', this.#cellChangeHandle)
-    graph.on('node:moved', this.#cellMovedHandle)
   }
 
   dispose() {
@@ -134,7 +141,6 @@ export class CollaborationPlugin implements GraphPlugin {
       this.#graph.off('cell:removed', this.#cellRemoveHandle)
       this.#graph.off('cell:added', this.#cellAddHandle)
       this.#graph.off('cell:change:*', this.#cellChangeHandle)
-      this.#graph.off('node:moved', this.#cellMovedHandle)
     }
     if (this.#remoteCellMap) {
       this.#remoteCellMap.unobserveDeep(this.#yMapObserveHandle)
