@@ -14,17 +14,37 @@ export interface UndoRedoEvent {
 export interface UndoPluginOptions {
   stackSize?: number
   enable?: boolean
+  /**
+   * 不进历史记录的 cell 的属性，默认值 position，target，vertices
+   * */
+  ignoreProperty?: string[]
+  /**
+   * 分割 历史记录的 graph 的 事件，默认值为 cell:mouseup
+   * */
+  stopCaptureEvent?: string[]
 }
 
 export class UndoRedoPlugin extends Basecoat<UndoRedoEvent> implements GraphPlugin {
-  constructor(
-    private provider: HocuspocusProvider,
-    private documentId: string,
-    options?: UndoPluginOptions,
-  ) {
+  constructor(provider: HocuspocusProvider, documentId: string, options?: UndoPluginOptions) {
     super()
-    this.#options = { stackSize: 100, enable: true, ...(options ?? {}) }
+    this.#options = {
+      stackSize: 100,
+      enable: true,
+      ignoreProperty: ['position', 'target', 'vertices'],
+      stopCaptureEvent: ['cell:mouseup'],
+      ...(options ?? {}),
+    }
+    this.#ignorePropertySet = new Set<string>(this.#options.ignoreProperty)
+
+    this.#provider = provider
+    this.#documentId = documentId
   }
+
+  #ignorePropertySet: Set<string>
+
+  readonly #provider: HocuspocusProvider
+
+  readonly #documentId: string
 
   #options: Required<UndoPluginOptions>
 
@@ -51,15 +71,40 @@ export class UndoRedoPlugin extends Basecoat<UndoRedoEvent> implements GraphPlug
     this.#graph!.trigger('history:change')
   }
 
+  #yMapObserveHandle = function yMapObserve(this: UndoRedoPlugin, events: Y.YEvent<Y.Map<any>>[], tr: Y.Transaction) {
+    // 不是本地发起 或 不是 Collaboration 发起的，直接忽略
+    if (!tr.local || tr.origin !== CollaborationPlugin.ORIGIN) {
+      return
+    }
+    const needStopCapture = !!events.find(({ keys, path }) => {
+      // 新增或删除 cell 需要 stopCapture
+      if (path.length === 0) {
+        return true
+      }
+      // 变更的key 中有 不在 ignoreProperty 的
+      return !!keys.keys().find((item) => {
+        return !this.#ignorePropertySet.has(item)
+      })
+      // 如果 keys 包含特定内容，则返回true，其他的返回 false
+    })
+    if (needStopCapture) {
+      this.#undoManager!.stopCapturing()
+    }
+  }
+
+  #stopCaptureHandle = function stopCapture(this: UndoRedoPlugin) {
+    this.#undoManager!.stopCapturing()
+  }.bind(this)
+
   async init(graph: Graph, options: any) {
     this.#graph = graph
 
     // 1. provider synced
     await new Promise<void>((resolve) => {
-      if (this.provider.isSynced) {
+      if (this.#provider.isSynced) {
         resolve()
       } else {
-        this.provider.on('synced', resolve)
+        this.#provider.on('synced', resolve)
       }
     })
     // synced 期间，调用了 dispose，graph会被清空
@@ -68,15 +113,21 @@ export class UndoRedoPlugin extends Basecoat<UndoRedoEvent> implements GraphPlug
     }
 
     // 2. 初始化 undomanager
-    const cellMap = this.provider.document.getMap(this.documentId)
+    const cellMap = this.#provider.document.getMap(this.#documentId)
     this.#undoManager = new Y.UndoManager(cellMap, {
       trackedOrigins: new Set([CollaborationPlugin.ORIGIN]),
+      captureTimeout: 30000,
     })
 
     // 3. 注册相关事件
     this.#undoManager.on('stack-item-added', this.#stackAddHandle)
 
-    console.info('init ===== ', this.#undoManager)
+    // 4.1 stopCapture 计算
+    cellMap.observeDeep(this.#yMapObserveHandle)
+    // 4.2 stopCapture 事件监听
+    this.#options.stopCaptureEvent.forEach((event) => {
+      this.#graph!.on(event, this.#stopCaptureHandle)
+    })
   }
 
   // 使用 和 history 同样的 name，可以不写入
@@ -84,8 +135,15 @@ export class UndoRedoPlugin extends Basecoat<UndoRedoEvent> implements GraphPlug
 
   dispose() {
     super.dispose()
-    this.#graph = undefined
     this.#undoManager!.doc.off('afterTransaction', this.#undoManager!.afterTransactionHandler)
+
+    const cellMap = this.#provider.document.getMap(this.#documentId)
+    cellMap.unobserveDeep(this.#yMapObserveHandle)
+    this.#options.stopCaptureEvent.forEach((event) => {
+      this.#graph!.off(event, this.#stopCaptureHandle)
+    })
+
+    this.#graph = undefined
     this.#undoManager = undefined
   }
 
