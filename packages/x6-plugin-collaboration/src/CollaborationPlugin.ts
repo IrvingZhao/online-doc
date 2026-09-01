@@ -1,6 +1,6 @@
 import { Graph, GraphPlugin, CellBaseEventArgs, CellProperties } from '@antv/x6'
 import { HocuspocusProvider } from '@hocuspocus/provider'
-import * as Y from 'yjs'
+import { Map as YMap, Transaction, YEvent } from 'yjs'
 import { debounceByGroup, yMapToCell, cellToYMap } from './utils'
 
 declare module '@antv/x6' {
@@ -68,7 +68,7 @@ export class CollaborationPlugin implements GraphPlugin {
     100,
   )
 
-  #yMapObserveHandle = function yMapObserve(this: CollaborationPlugin, events: Y.YEvent<Y.Map<any>>[], tr: Y.Transaction) {
+  #yMapObserveHandle = function yMapObserve(this: CollaborationPlugin, events: YEvent<YMap<any>>[], tr: Transaction) {
     // 只忽略 当前 plugin 发起的 tr
     if (tr.local && tr.origin === CollaborationPlugin.ORIGIN) {
       return
@@ -97,7 +97,7 @@ export class CollaborationPlugin implements GraphPlugin {
 
   #graph?: Graph
 
-  #remoteCellMap?: Y.Map<Y.Map<any>>
+  #remoteCellMap?: YMap<YMap<any>>
 
   readonly name = 'YjsCollaboration'
 

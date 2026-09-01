@@ -1,6 +1,6 @@
 import { Basecoat, Graph, GraphPlugin } from '@antv/x6'
 import { HocuspocusProvider } from '@hocuspocus/provider'
-import * as Y from 'yjs'
+import { Map as YMap, Transaction, UndoManager, YEvent } from 'yjs'
 import { CollaborationPlugin } from './CollaborationPlugin'
 
 export interface UndoRedoEvent {
@@ -50,7 +50,7 @@ export class UndoRedoPlugin extends Basecoat<UndoRedoEvent> implements GraphPlug
 
   #graph?: Graph
 
-  #undoManager?: Y.UndoManager
+  #undoManager?: UndoManager
 
   #stackAddHandle = this.#stackAdd.bind(this)
 
@@ -71,7 +71,7 @@ export class UndoRedoPlugin extends Basecoat<UndoRedoEvent> implements GraphPlug
     this.#graph!.trigger('history:change')
   }
 
-  #yMapObserveHandle = function yMapObserve(this: UndoRedoPlugin, events: Y.YEvent<Y.Map<any>>[], tr: Y.Transaction) {
+  #yMapObserveHandle = function yMapObserve(this: UndoRedoPlugin, events: YEvent<YMap<any>>[], tr: Transaction) {
     // 不是本地发起 或 不是 Collaboration 发起的，直接忽略
     if (!tr.local || tr.origin !== CollaborationPlugin.ORIGIN) {
       return
@@ -114,7 +114,7 @@ export class UndoRedoPlugin extends Basecoat<UndoRedoEvent> implements GraphPlug
 
     // 2. 初始化 undomanager
     const cellMap = this.#provider.document.getMap(this.#documentId)
-    this.#undoManager = new Y.UndoManager(cellMap, {
+    this.#undoManager = new UndoManager(cellMap, {
       trackedOrigins: new Set([CollaborationPlugin.ORIGIN]),
       captureTimeout: 30000,
     })

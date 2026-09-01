@@ -1,5 +1,5 @@
 import { Cell, Graph } from '@antv/x6'
-import * as Y from 'yjs'
+import { Map as YMap } from 'yjs'
 
 export function debounceByGroup<A extends any[], R>(func: (...args: A) => R, group: (...args: A) => string, delay: number = 40): (...args: A) => R {
   // group key 暂存
@@ -35,13 +35,13 @@ export function debounceByGroup<A extends any[], R>(func: (...args: A) => R, gro
   }
 }
 
-export function cellToYMap(cell: Cell): Y.Map<any> {
+export function cellToYMap(cell: Cell): YMap<any> {
   const obj = cell.toJSON()
   const entries = Object.entries(obj)
-  return new Y.Map(entries)
+  return new YMap(entries)
 }
 
-export function yMapToCell(yMap: Y.Map<any>, graph: Graph): Cell {
+export function yMapToCell(yMap: YMap<any>, graph: Graph): Cell {
   const data: any = {}
   yMap.forEach((value, key) => {
     data[key] = value
