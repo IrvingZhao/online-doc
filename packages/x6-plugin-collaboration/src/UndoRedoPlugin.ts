@@ -52,9 +52,7 @@ export class UndoRedoPlugin extends Basecoat<UndoRedoEvent> implements GraphPlug
 
   #undoManager?: UndoManager
 
-  #stackAddHandle = this.#stackAdd.bind(this)
-
-  #stackAdd(event: any) {
+  #stackAddHandle = function stackAdd(this: UndoRedoPlugin, event: any) {
     if (this.isEnabled()) {
       const stackDelSize = this.#undoManager!.undoStack.length - this.#options.stackSize
       if (stackDelSize > 0) {
@@ -62,7 +60,7 @@ export class UndoRedoPlugin extends Basecoat<UndoRedoEvent> implements GraphPlug
       }
       this.#notify('add')
     }
-  }
+  }.bind(this)
 
   #notify(event: keyof UndoRedoEvent) {
     this.emit(event)
