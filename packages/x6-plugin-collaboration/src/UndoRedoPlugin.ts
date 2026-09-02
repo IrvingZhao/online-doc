@@ -90,7 +90,7 @@ export class UndoRedoPlugin extends Basecoat<UndoRedoEvent> implements GraphPlug
     if (needStopCapture) {
       this.#undoManager!.stopCapturing()
     }
-  }
+  }.bind(this)
 
   #stopCaptureHandle = function stopCapture(this: UndoRedoPlugin) {
     this.#undoManager!.stopCapturing()
