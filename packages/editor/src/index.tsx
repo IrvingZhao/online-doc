@@ -515,7 +515,7 @@ const markdownContent =
 
 let start = 0
 
-function loopWrite(writer) {
+function loopWrite(writer: any) {
   if (start >= markdownContent.length) {
     return
   }

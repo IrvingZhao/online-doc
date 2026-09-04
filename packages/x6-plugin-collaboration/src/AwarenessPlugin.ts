@@ -1,4 +1,4 @@
-import { Graph, GraphPlugin } from '@antv/x6'
+import { Graph, GraphPlugin, HighlighterDefinition } from '@antv/x6'
 import { HocuspocusProvider } from '@hocuspocus/provider'
 import { debounceByGroup } from './utils'
 
@@ -94,7 +94,7 @@ export class AwarenessPlugin implements GraphPlugin {
     this.#graph = graph
     this.#graph.container.addEventListener('mousemove', this.#mouseMoveHandle as any)
     this.#awareness.setLocalStateField('x6-user', this.#options.user)
-    this.#awareness.on('update', this.#cursorRebuildHandle)
+    this.#awareness.on('change', this.#cursorRebuildHandle)
 
     this.#graph.on('resize', this.#cursorRebuildHandle)
     this.#graph.on('scale', this.#cursorRebuildHandle)
@@ -110,7 +110,7 @@ export class AwarenessPlugin implements GraphPlugin {
     this.#graph!.off('scale', this.#cursorRebuildHandle)
     this.#graph!.off('translate', this.#cursorRebuildHandle)
 
-    this.#awareness.off('update', this.#cursorRebuildHandle)
+    this.#awareness.off('change', this.#cursorRebuildHandle)
 
     this.#cursorContainer.remove()
     this.#cursorMap.clear()

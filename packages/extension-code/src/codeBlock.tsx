@@ -30,6 +30,10 @@ declare module '@tiptap/core' {
   }
 }
 
+// TODO 写一个 编辑的扩展
+// TODO 提供一个 语言的渲染视图
+// 如果有 渲染视图的，可以 设置 edit 状态，默认展示 视图，编辑状态下，展示 content editable
+
 // 扩展实现
 export const CodeBlockExtended = CodeBlockLowlight.extend<CodeBlockExtendedOptions>({
   name: 'codeBlock',
